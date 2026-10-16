@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Khoá học Machine Learning · 15 buổi · Trường Tấn Nghĩa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b0a13;
+    --bg-soft: #14132099;
+    --ink: #f5f3ff;
+    --ink-dim: #b8b3d6;
+    --ink-mute: #8a85ad;
+    --line: #2a2740;
+    --line-soft: #1c1a2b;
+    --p1: #22d3ee;  /* xanh ngọc - phần 1 */
+    --p2: #60a5fa;  /* xanh - phần 2 */
+    --p3: #a78bfa;  /* tím - phần 3 */
+    --p4: #fb923c;  /* cam - phần 4 */
+    --p5: #facc15;  /* vàng - phần 5 */
+    --p6: #f87171;  /* đỏ - phần 6 */
+    --p7: #ec4899;  /* hồng - phần 7 (AI 2026) */
+    --accent: #c4b5fd;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 50% at 20% 0%, rgba(167,139,250,.18), transparent 60%),
+      radial-gradient(ellipse 60% 40% at 80% 10%, rgba(34,211,238,.12), transparent 60%),
+      radial-gradient(ellipse 50% 50% at 50% 100%, rgba(251,146,60,.08), transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  main { position: relative; z-index: 1; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 28px; }
+  code, .mono { font-family: 'JetBrains Mono', monospace; }
+
+  /* ========== NAV ========== */
+  nav {
+    position: sticky; top: 0; z-index: 50;
+    backdrop-filter: blur(20px);
+    background: rgba(11,10,19,.78);
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .nav-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 28px; max-width: 1180px; margin: 0 auto;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; }
+  .brand-mark {
+    width: 32px; height: 32px; border-radius: 9px;
+    background: linear-gradient(135deg, var(--p3), var(--p1));
+    display: grid; place-items: center; font-weight: 900; color: #0b0a13;
+  }
+  .nav-links { display: flex; gap: 26px; font-size: 14px; color: var(--ink-dim); }
+  .nav-links a { color: inherit; text-decoration: none; transition: color .2s; }
+  .nav-links a:hover { color: var(--ink); }
+  @media (max-width: 720px) { .nav-links { display: none; } }
+
+  /* ========== HERO ========== */
+  .hero { padding: 90px 0 70px; position: relative; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 7px 14px; border-radius: 999px;
+    background: rgba(167,139,250,.1);
+    border: 1px solid rgba(167,139,250,.25);
+    color: var(--accent); font-size: 13px; font-weight: 500;
+    margin-bottom: 28px;
+  }
+  .eyebrow .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--p1); box-shadow: 0 0 12px var(--p1); }
+  h1.hero-title {
+    font-size: clamp(40px, 6vw, 76px);
+    font-weight: 800; line-height: 1.05; letter-spacing: -.02em;
+    margin-bottom: 28px;
+  }
+  .grad {
+    background: linear-gradient(120deg, var(--p1) 0%, var(--p3) 45%, var(--p4) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .hero-sub {
+    font-size: clamp(16px, 1.5vw, 19px);
+    color: var(--ink-dim);
+    max-width: 720px; margin-bottom: 40px;
+  }
+  .hero-cta { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 14px 24px; border-radius: 12px;
+    font-weight: 600; font-size: 15px;
+    text-decoration: none; transition: transform .2s, box-shadow .2s;
+    border: 1px solid transparent;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--p3), var(--p1));
+    color: #0b0a13;
+    box-shadow: 0 12px 40px -8px rgba(167,139,250,.5);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 18px 50px -8px rgba(167,139,250,.7); }
+  .btn-ghost {
+    background: rgba(255,255,255,.03);
+    color: var(--ink);
+    border-color: var(--line);
+  }
+  .btn-ghost:hover { background: rgba(255,255,255,.06); border-color: var(--accent); }
+
+  /* ========== STATS ========== */
+  .stats {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+    margin-top: 80px;
+    padding: 28px;
+    background: rgba(20,19,32,.6);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    backdrop-filter: blur(12px);
+  }
+  .stat { padding: 4px 12px; border-left: 2px solid var(--p3); }
+  .stat:first-child { border-color: var(--p1); }
+  .stat:nth-child(2) { border-color: var(--p3); }
+  .stat:nth-child(3) { border-color: var(--p4); }
+  .stat:nth-child(4) { border-color: var(--p5); }
+  .stat-num { font-size: 32px; font-weight: 800; letter-spacing: -.02em; }
+  .stat-label { font-size: 13px; color: var(--ink-mute); margin-top: 2px; }
+  @media (max-width: 720px) {
+    .stats { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* ========== SECTION ========== */
+  section { padding: 90px 0; }
+  .sec-head { margin-bottom: 56px; max-width: 720px; }
+  .sec-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px; color: var(--accent);
+    letter-spacing: .12em; text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .sec-title { font-size: clamp(28px, 3.5vw, 44px); font-weight: 700; letter-spacing: -.015em; line-height: 1.15; }
+  .sec-desc { color: var(--ink-dim); margin-top: 14px; font-size: 16px; }
+
+  /* ========== TARGET ========== */
+  .target-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  @media (max-width: 720px) { .target-grid { grid-template-columns: 1fr; } }
+  .target-card {
+    padding: 26px; border-radius: 16px;
+    background: rgba(20,19,32,.6);
+    border: 1px solid var(--line);
+    transition: border-color .2s, transform .2s;
+  }
+  .target-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+  .target-icon {
+    width: 44px; height: 44px; border-radius: 11px;
+    display: grid; place-items: center;
+    margin-bottom: 16px; font-size: 22px;
+    background: rgba(167,139,250,.12);
+    border: 1px solid rgba(167,139,250,.25);
+  }
+  .target-card h3 { font-size: 17px; font-weight: 600; margin-bottom: 6px; }
+  .target-card p { color: var(--ink-dim); font-size: 14px; }
+
+  /* ========== PHẦN HỌC ========== */
+  .phase {
+    margin-bottom: 50px;
+    padding: 30px;
+    border-radius: 20px;
+    background: linear-gradient(180deg, rgba(20,19,32,.7), rgba(20,19,32,.3));
+    border: 1px solid var(--line);
+    position: relative; overflow: hidden;
+  }
+  .phase::before {
+    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: var(--phase-color, var(--p3));
+  }
+  .phase-header { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; }
+  .phase-badge {
+    font-family: 'JetBrains Mono', monospace;
+    padding: 5px 12px; border-radius: 7px;
+    font-size: 12px; font-weight: 600;
+    background: rgba(255,255,255,.05);
+    color: var(--phase-color, var(--p3));
+    border: 1px solid color-mix(in srgb, var(--phase-color, var(--p3)) 30%, transparent);
+  }
+  .phase-title { font-size: 22px; font-weight: 700; }
+  .phase-desc { color: var(--ink-mute); font-size: 14px; margin-top: 2px; }
+
+  .lesson-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  @media (max-width: 820px) { .lesson-grid { grid-template-columns: 1fr; } }
+  .lesson {
+    padding: 22px;
+    border-radius: 14px;
+    background: rgba(11,10,19,.6);
+    border: 1px solid var(--line-soft);
+    transition: border-color .2s, transform .2s;
+  }
+  .lesson:hover {
+    border-color: var(--phase-color, var(--p3));
+    transform: translateY(-2px);
+  }
+  .lesson-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+  .lesson-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px; color: var(--phase-color, var(--p3));
+    font-weight: 600;
+  }
+  .lesson-title { font-size: 17px; font-weight: 600; margin-bottom: 12px; line-height: 1.35; }
+  .lesson ul { list-style: none; padding: 0; }
+  .lesson li {
+    font-size: 13.5px; color: var(--ink-dim);
+    padding: 4px 0 4px 18px;
+    position: relative;
+  }
+  .lesson li::before {
+    content: ""; position: absolute; left: 4px; top: 11px;
+    width: 5px; height: 5px; border-radius: 50%;
+    background: var(--phase-color, var(--p3));
+    opacity: .6;
+  }
+  .lesson li strong { color: var(--ink); font-weight: 600; }
+  .lesson-demo {
+    margin-top: 14px; padding-top: 12px;
+    border-top: 1px dashed var(--line);
+    font-size: 12.5px; color: var(--ink-mute);
+    display: flex; gap: 6px; align-items: center;
+  }
+  .lesson-demo span { color: var(--phase-color, var(--p3)); font-weight: 600; }
+
+  /* ========== ALGORITHM TABLE ========== */
+  .algo-cat { margin-bottom: 36px; }
+  .algo-cat-title {
+    font-size: 15px; font-weight: 600; color: var(--accent);
+    margin-bottom: 14px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .algo-cat-title::after {
+    content: ""; flex: 1; height: 1px;
+    background: linear-gradient(90deg, var(--line), transparent);
+  }
+  .algo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+  .algo {
+    padding: 14px 16px; border-radius: 11px;
+    background: rgba(20,19,32,.5);
+    border: 1px solid var(--line-soft);
+    display: flex; align-items: center; gap: 12px;
+    transition: border-color .2s;
+  }
+  .algo:hover { border-color: var(--accent); }
+  .algo-no {
+    width: 32px; height: 32px; flex-shrink: 0;
+    border-radius: 8px;
+    background: linear-gradient(135deg, var(--p3), var(--p1));
+    display: grid; place-items: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px; font-weight: 700; color: #0b0a13;
+  }
+  .algo-name { font-weight: 600; font-size: 14px; }
+  .algo-use { color: var(--ink-mute); font-size: 12px; margin-top: 2px; }
+  .algo-buoi {
+    margin-left: auto;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; color: var(--ink-mute);
+    padding: 3px 8px; border-radius: 6px;
+    background: rgba(255,255,255,.03);
+    border: 1px solid var(--line-soft);
+  }
+
+  /* ========== TOOLS ========== */
+  .tools-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; }
+  .tool {
+    padding: 18px;
+    border-radius: 14px;
+    background: rgba(20,19,32,.6);
+    border: 1px solid var(--line);
+    transition: transform .2s, border-color .2s;
+  }
+  .tool:hover { transform: translateY(-3px); border-color: var(--accent); }
+  .tool-name {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600; font-size: 15px;
+    color: var(--p1); margin-bottom: 6px;
+  }
+  .tool-purpose { font-size: 13px; color: var(--ink-dim); }
+
+  /* ========== OUTCOMES ========== */
+  .outcomes-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  @media (max-width: 820px) { .outcomes-grid { grid-template-columns: 1fr; } }
+  .outcome {
+    padding: 28px;
+    border-radius: 18px;
+    background: linear-gradient(180deg, rgba(20,19,32,.8), rgba(20,19,32,.4));
+    border: 1px solid var(--line);
+    position: relative; overflow: hidden;
+  }
+  .outcome::before {
+    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: var(--oc, var(--p3));
+  }
+  .outcome-icon {
+    width: 48px; height: 48px; border-radius: 12px;
+    display: grid; place-items: center; font-size: 22px;
+    background: color-mix(in srgb, var(--oc, var(--p3)) 15%, transparent);
+    color: var(--oc, var(--p3));
+    margin-bottom: 18px;
+  }
+  .outcome h3 { font-size: 18px; font-weight: 700; margin-bottom: 12px; }
+  .outcome ul { list-style: none; padding: 0; }
+  .outcome li {
+    font-size: 14px; color: var(--ink-dim);
+    padding: 6px 0 6px 22px;
+    position: relative;
+  }
+  .outcome li::before {
+    content: "✓"; position: absolute; left: 0; top: 6px;
+    color: var(--oc, var(--p3));
+    font-weight: 700;
+  }
+
+  /* ========== PROJECTS ========== */
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+  @media (max-width: 820px) { .projects-grid { grid-template-columns: 1fr; } }
+  .project {
+    padding: 26px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, rgba(167,139,250,.08), rgba(34,211,238,.04));
+    border: 1px solid var(--line);
+  }
+  .project-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 36px; font-weight: 800;
+    background: linear-gradient(135deg, var(--p3), var(--p1));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    line-height: 1; margin-bottom: 14px;
+  }
+  .project h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+  .project p { font-size: 14px; color: var(--ink-dim); }
+  .project-tag {
+    display: inline-block; margin-top: 14px;
+    padding: 4px 10px; border-radius: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; color: var(--p1);
+    background: rgba(34,211,238,.08);
+    border: 1px solid rgba(34,211,238,.25);
+  }
+
+  /* ========== STRUCTURE ========== */
+  .structure {
+    padding: 30px;
+    border-radius: 18px;
+    background: rgba(11,10,19,.7);
+    border: 1px solid var(--line);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    color: var(--ink-dim);
+    line-height: 1.9;
+    overflow-x: auto;
+  }
+  .structure .folder { color: var(--p1); }
+  .structure .file { color: var(--p5); }
+  .structure .cmt { color: var(--ink-mute); font-style: italic; }
+
+  /* ========== CTA FINAL ========== */
+  .cta-final {
+    padding: 60px 40px;
+    border-radius: 24px;
+    background:
+      radial-gradient(ellipse at top left, rgba(167,139,250,.25), transparent 60%),
+      radial-gradient(ellipse at bottom right, rgba(34,211,238,.18), transparent 60%),
+      rgba(20,19,32,.8);
+    border: 1px solid var(--line);
+    text-align: center;
+    margin-top: 40px;
+  }
+  .cta-final h2 {
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 800; letter-spacing: -.02em;
+    margin-bottom: 16px; line-height: 1.15;
+  }
+  .cta-final p {
+    color: var(--ink-dim); font-size: 17px;
+    max-width: 580px; margin: 0 auto 32px;
+  }
+  .cta-quote {
+    font-style: italic; color: var(--accent);
+    font-size: 15px; margin-top: 36px;
+    padding-top: 28px;
+    border-top: 1px solid var(--line);
+  }
+
+  /* ========== FOOTER ========== */
+  footer {
+    padding: 50px 0 60px;
+    border-top: 1px solid var(--line);
+    text-align: center;
+    color: var(--ink-mute);
+    font-size: 14px;
+  }
+  footer .author {
+    font-size: 16px; color: var(--ink);
+    font-weight: 600; margin-bottom: 6px;
+  }
+  footer .meta { font-size: 13px; }
+  footer .meta span { color: var(--accent); }
+
+  /* ========== ANIMATIONS ========== */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .reveal {
+    animation: fadeUp .8s ease-out backwards;
+  }
+  .reveal:nth-child(2) { animation-delay: .1s; }
+  .reveal:nth-child(3) { animation-delay: .2s; }
+  .reveal:nth-child(4) { animation-delay: .3s; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="brand">
+      <div class="brand-mark">ML</div>
+      <span>Machine Learning · 15 buổi</span>
+    </div>
+    <div class="nav-links">
+      <a href="#noi-dung">Nội dung</a>
+      <a href="#thuat-toan">Thuật toán</a>
+      <a href="#cong-cu">Công cụ</a>
+      <a href="#du-an">Dự án</a>
+      <a href="#lien-he">Liên hệ</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+<!-- ========================= HERO ========================= -->
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow reveal">
+      <span class="dot"></span>
+      <span>Khoá học · 15 buổi · ~42 giờ · Tiếng Việt</span>
+    </div>
+    <h1 class="hero-title reveal">
+      Học <span class="grad">Machine Learning</span><br />
+      từ con số 0 đến LLM &amp; Generative AI.
+    </h1>
+    <p class="hero-sub reveal">
+      15 buổi học có cấu trúc — từ thuật toán đầu tiên đến dự án End-to-End, RNN/Transformer,
+      LLM &amp; RAG. Học xong tự xây và đưa được một mô hình ML hoàn chỉnh ra production.
+    </p>
+    <div class="hero-cta reveal">
+      <a href="#noi-dung" class="btn btn-primary">Xem nội dung 15 buổi →</a>
+      <a href="#du-an" class="btn btn-ghost">3 dự án thực tế</a>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-num">15</div>
+        <div class="stat-label">Buổi học</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">30+</div>
+        <div class="stat-label">Thuật toán</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">60+</div>
+        <div class="stat-label">Bài thực hành</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">4</div>
+        <div class="stat-label">Dự án End-to-End</div>
+      </div>
+    </div>
+
+    <!-- STATS HÀNG 2 -->
+    <div class="stats" style="margin-top: 16px;">
+      <div class="stat">
+        <div class="stat-num">30+</div>
+        <div class="stat-label">File code Demo</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">7K+</div>
+        <div class="stat-label">Dòng lý thuyết</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">7</div>
+        <div class="stat-label">Phần học</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Tiếng Việt</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================= ĐỐI TƯỢNG ========================= -->
+<section id="doi-tuong">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-tag">01 · Đối tượng</div>
+      <h2 class="sec-title">Khoá học này dành cho ai?</h2>
+      <p class="sec-desc">
+        Chỉ cần biết Python cơ bản. Không yêu cầu nền tảng toán học cao cấp.
+      </p>
+    </div>
+
+    <div class="target-grid">
+      <div class="target-card">
+        <div class="target-icon">🎓</div>
+        <h3>Sinh viên CNTT &amp; Khoa học Dữ liệu</h3>
+        <p>Muốn nắm vững nền tảng ML để chuẩn bị cho đồ án, nghiên cứu hoặc đi làm.</p>
+      </div>
+      <div class="target-card">
+        <div class="target-icon">💻</div>
+        <h3>Lập trình viên muốn chuyển hướng</h3>
+        <p>Đã quen với coding, muốn mở rộng sang AI/ML mà không bị ngợp lý thuyết.</p>
+      </div>
+      <div class="target-card">
+        <div class="target-icon">📊</div>
+        <h3>Người đi làm muốn ứng dụng ML</h3>
+        <p>Phân tích dữ liệu, dự đoán, tự động hoá quy trình trong công việc thực tế.</p>
+      </div>
+      <div class="target-card">
+        <div class="target-icon">🚀</div>
+        <h3>Người yêu công nghệ &amp; mới bắt đầu</h3>
+        <p>Biết Python cơ bản và muốn bước chân vào thế giới AI một cách bài bản.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================= NỘI DUNG 12 BUỔI ========================= -->
+<section id="noi-dung">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-tag">02 · Lộ trình</div>
+      <h2 class="sec-title">15 buổi · 7 phần · 1 hành trình.</h2>
+      <p class="sec-desc">
+        Mỗi buổi 2.5 – 3 tiếng, có giáo trình, demo code chạy ngay, và 4 bài tập thực hành.
+        Bao gồm <strong style="color: var(--p7);">PHẦN 7: AI Hiện đại 2026</strong> — LLM, Transformer, RAG.
+      </p>
+    </div>
+
+    <!-- PHẦN 1 -->
+    <div class="phase" style="--phase-color: var(--p1);">
+      <div class="phase-header">
+        <span class="phase-badge">PHẦN 1</span>
+        <div>
+          <div class="phase-title">Nền tảng Machine Learning</div>
+          <div class="phase-desc">Buổi 1 – 2 · Hiểu ML là gì, làm việc với dữ liệu</div>
+        </div>
+      </div>
+      <div class="lesson-grid">
+        <div class="lesson">
+          <div class="lesson-head">
+            <span class="lesson-num">BUỔI 01</span>
+          </div>
+          <div class="lesson-title">Giới thiệu Machine Learning</div>
+          <ul>
+            <li>Machine Learning là gì? 3 loại: <strong>Supervised, Unsupervised, Reinforcement</strong></li>
+            <li><strong>Linear Regression</strong> — Dự đoán giá nhà</li>
+            <li><strong>KNN</strong> — Phân loại hoa Iris</li>
+            <li>Pipeline ML: Load → EDA → Train → Evaluate</li>
+          </ul>
+          <div class="lesson-demo">🛠 <span>Demo:</span> Dự đoán giá nhà, phân loại Iris</div>
+        </div>
+        <div class="lesson">
+          <div class="lesson-head">
+            <span class="lesson-num">BUỔI 02</span>
+          </div>
+          <div class="lesson-title">Xử lý Dữ liệu &amp; EDA</div>
+          <ul>
+            <li><strong>NumPy</strong> — Tính toán ma trận</li>
+            <li><strong>Pandas</strong> — Đọc, lọc, xử lý bảng dữ liệu</li>
+            <li><strong>EDA</strong> — Khám phá dữ liệu bằng biểu đồ</li>
+            <li>Xử lý missing values, outliers, data types</li>
+          </ul>
+          <div class="lesson-demo">🛠 <span>Demo:</span> Phân tích dataset Titanic</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHẦN 2 -->
+    <div class="phase" style="--phase-color: var(--p2);">
+      <div class="phase-header">
+        <span class="phase-badge">PHẦN 2</span>
+        <div>
+          <div class="phase-title">Supervised Learning</div>
+          <div class="phase-desc">Buổi 3 – 4 · Học có giám sát: từ Tree đến SVM</div>
+        </div>
+      </div>
+      <div class="lesson-grid">
+        <div class="lesson">
+          <div class="lesson-head"><span class="lesson-num">BUỔI 03</span></div>
+          <div class="lesson-title">Feature Engineering &amp; Tree-based Models</div>
+          <ul>
+            <li><strong>Feature Engineering</strong> — Tạo features, encoding, scaling</li>
+            <li><strong>Decision Tree</strong> — Cây quyết định dễ giải thích</li>
+            <li><strong>Random Forest</strong> — Ensemble Bagging</li>
+            <li><strong>Cross-Validation &amp; GridSearchCV</strong> — Tune hyperparameter</li>
+          </ul>
+          <div class="lesson-demo">🛠 <span>Demo:</span> Pipeline Titanic survival</div>
+        </div>
+        <div class="lesson">
+          <div class="lesson-head"><span class="lesson-num">BUỔI 04</span></div>
+          <div class="lesson-title">Phân loại Nâng cao &amp; Metrics</div>
+          <ul>
+            <li><strong>Logistic Regression</strong> — Phân loại binary</li>
+            <li><strong>SVM</strong> — Kernel tricks</li>
+            <li><strong>Confusion Matrix, Precision, Recall, F1, AUC-ROC</strong></li>
+            <li>Xử lý <strong>Imbalanced Data</strong> bằng SMOTE</li>
+          </ul>
+          <div class="lesson-demo">🛠 <span>Demo:</span> Dự đoán tiểu đường, phân loại Spam</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHẦN 3 -->
+    <div class="phase" style="--phase-color: var(--p3);">
+      <div class="phase-header">
+        <span class="phase-badge">PHẦN 3</span>
+        <div>
+          <div class="phase-title">Unsupervised &amp; Ensemble</div>
+          <div class="phase-desc">Buổi 5 – 6 · Học không giám sát và sức mạnh Ensemble</div>
+        </div>
+      </div>
+      <div class="lesson-grid">
+        <div class="lesson">
+          <div class="lesson-head"><span class="lesson-num">BUỔI 05</span></div>
+          <div class="lesson-title">Unsupervised Learning</div>
+          <ul>
+            <li><strong>K-Means Clustering</strong> — Gom nhóm khách hàng</li>
+            <li><strong>PCA</strong> — Giảm chiều dữ liệu</li>
+            <li><strong>sklearn Pipeline</strong> — Tự động hoá quy trình ML</li>
+          </ul>
+          <div class="lesson-demo">🛠 <span>Demo:</span> Phân nhóm khách hàng, giảm chiều Iris</div>
+        </div>
+        <div class="lesson">
+          <div class="lesson-head"><span class="lesson-num">BUỔI 06</span></div>
+          <div class="lesson-title">Ensemble Nâng cao &amp; Dự án End-to-End</div>
+          <ul>
+            <li><strong>Bagging vs Boosting</strong> — 2 trường phái</li>
+            <li><strong>Gradient Boosting</strong> — Cây sau sửa cây trước</li>
+            <li><strong>XGBoost</strong> — "Vua Kaggle"</li>
+            <li><strong>joblib</strong> — Lưu / Load model</li>
+          </ul>
+          <div class="lesson-demo">🛠 <span>Dự án 1:</span> Dự đoán bệnh tim End-to-End (8 bước)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHẦN 4 -->
+    <div class="phase" style="--phase-color: var(--p4);">
+      <div class="phase-header">
+        <span class="phase-badge">PHẦN 4</span>
+        <div>
+          <div class="phase-title">Deep Learning</div>
+          <div class="phase-desc">Buổi 7 &amp; 10 · Neural Network và Computer Vision</div>
+        </div>
+      </div>
+      <div class="lesson-grid">
+        <div class="lesson">
+          <div class="lesson-head"><span class="lesson-num">BUỔI 07</span></div>
+          <div class="lesson-title">Neural Networks &amp; Deep Learning cơ bản</div>
+          <ul>
+            <li><strong>Perceptron</strong> — Neuron nhân tạo</li>
+            <li><strong>MLP</strong> — Mạng nhiều tầng</li>
+            <li>Activation: <strong>ReLU, Sigmoid, Softmax</strong></li>
+            <li><strong>Keras / TensorFlow</strong> — Framework DL</li>
+          </ul>
+          <div class="lesson-demo">🛠 <span>Demo:</span> Nhận dạng chữ số MNIST (&gt;97%)</div>
+        </div>
+        <div class="lesson">
+          <div class="lesson-head"><span class="lesson-num">BUỔI 10</span></div>
+          <div class="lesson-title">CNN &amp; Computer Vision</div>
+          <ul>
+            <li><strong>CNN</strong> — Mạng tích chập</li>
+            <li>Convolution, Pooling, Flatten — Kiến trúc CNN</li>
+            <li><strong>Transfer Learning</strong> — Dùng model đã train sẵn</li>
+          </ul>
+          <div class="lesson-demo">🛠 <span>Dự án 2:</span> MNIST (&gt;99%), CIFAR-10 (10 loại ảnh)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHẦN 5 -->
+    <div class="phase" style="--phase-color: var(--p5);">
+      <div class="phase-header">
+        <span class="phase-badge">PHẦN 5</span>
+        <div>
+          <div class="phase-title">Ứng dụng đặc thù</div>
+          <div class="phase-desc">Buổi 8 – 9 · NLP và Time Series Forecasting</div>
+        </div>
+      </div>
+      <div class="lesson-grid">
+        <div class="lesson">
+          <div class="lesson-head"><span class="lesson-num">BUỔI 08</span></div>
+          <div class="lesson-title">NLP — Xử lý Ngôn ngữ Tự nhiên</div>
+          <ul>
+            <li>Tokenization, Stopwords, Stemming</li>
+            <li><strong>TF-IDF</strong> — Chuyển văn bản thành số</li>
+            <li><strong>Naive Bayes</strong> — Thuật toán NLP kinh điển</li>
+            <li><strong>Sentiment Analysis</strong> — Phân tích cảm xúc</li>
+          </ul>
+          <div class="lesson-demo">🛠 <span>Demo:</span> Phân loại Spam SMS, phân loại tin tức</div>
+        </div>
+        <div class="lesson">
+          <div class="lesson-head"><span class="lesson-num">BUỔI 09</span></div>
+          <div class="lesson-title">Time Series Forecasting</div>
+          <ul>
+            <li>Trend, Seasonality, Stationarity</li>
+            <li><strong>Lag Features &amp; Rolling Statistics</strong></li>
+            <li>Train/Test split <strong>theo thời gian</strong> (không shuffle!)</li>
+            <li><strong>ARIMA</strong> giới thiệu</li>
+          </ul>
+          <div class="lesson-demo">🛠 <span>Demo:</span> Dự đoán nhiệt độ, hành khách hàng không</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHẦN 6 -->
+    <div class="phase" style="--phase-color: var(--p6);">
+      <div class="phase-header">
+        <span class="phase-badge">PHẦN 6</span>
+        <div>
+          <div class="phase-title">Production &amp; Tổng kết</div>
+          <div class="phase-desc">Buổi 11 – 12 · Deploy mô hình thật và Capstone</div>
+        </div>
+      </div>
+      <div class="lesson-grid">
+        <div class="lesson">
+          <div class="lesson-head"><span class="lesson-num">BUỔI 11</span></div>
+          <div class="lesson-title">Deploy Model — Đưa ML ra thực tế</div>
+          <ul>
+            <li><strong>Streamlit</strong> — Web app ML trong 50 dòng code</li>
+            <li><strong>FastAPI</strong> — REST API cho model</li>
+            <li><strong>MLOps cơ bản:</strong> Train → Save → Deploy → Monitor</li>
+          </ul>
+          <div class="lesson-demo">🛠 <span>Demo:</span> Web app dự đoán ung thư, API endpoint</div>
+        </div>
+        <div class="lesson">
+          <div class="lesson-head"><span class="lesson-num">BUỔI 12</span></div>
+          <div class="lesson-title">Capstone Project &amp; Tổng kết Core ML</div>
+          <ul>
+            <li><strong>Dự án Capstone</strong> — Tổng hợp 12 buổi core ML</li>
+            <li><strong>Cheat Sheet</strong> — Chọn thuật toán &amp; metric</li>
+            <li>Chuẩn bị cho PHẦN 7: AI Hiện đại 2026</li>
+          </ul>
+          <div class="lesson-demo">🛠 <span>Dự án 3:</span> Capstone End-to-End + Deploy</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHẦN 7: AI HIỆN ĐẠI 2026 -->
+    <div class="phase" style="--phase-color: var(--p7);">
+      <div class="phase-header">
+        <span class="phase-badge">PHẦN 7 · NEW 2026</span>
+        <div>
+          <div class="phase-title">AI Hiện đại 2026 — Nâng cao</div>
+          <div class="phase-desc">Buổi 13 – 15 · Toán nền tảng, Transformer, LLM &amp; RAG</div>
+        </div>
+      </div>
+      <div class="lesson-grid">
+        <div class="lesson">
+          <div class="lesson-head"><span class="lesson-num">BUỔI 13 · DEEP DIVE</span></div>
+          <div class="lesson-title">Hồi quy toàn diện (Regression Deep Dive)</div>
+          <ul>
+            <li><strong>Toán nền</strong> — Linear Algebra + Gradient Descent từ A-Z</li>
+            <li><strong>Linear Family</strong> — Ridge (L2), Lasso (L1), ElasticNet, Polynomial</li>
+            <li><strong>Tree &amp; Ensemble Regressor</strong> — DT, RF, GBM, XGBoost cho hồi quy</li>
+            <li><strong>SVR, KNN Regressor, MLP Regressor</strong></li>
+            <li><strong>Metrics</strong>: MAE · MSE · RMSE · R² · MAPE</li>
+            <li><strong>Bias-Variance Tradeoff</strong> &amp; bảng tra cứu chọn model</li>
+          </ul>
+          <div class="lesson-demo">🛠 <span>3 Demo:</span> Regularization · Polynomial+B/V · So sánh 9 Regressor</div>
+        </div>
+        <div class="lesson">
+          <div class="lesson-head"><span class="lesson-num">BUỔI 14</span></div>
+          <div class="lesson-title">Deep Learning chuỗi — RNN, LSTM, Transformer</div>
+          <ul>
+            <li>Vì sao MLP không đủ cho dữ liệu chuỗi?</li>
+            <li><strong>RNN</strong> — Recurrent Neural Network</li>
+            <li><strong>LSTM</strong> — Giải quyết vanishing gradient</li>
+            <li><strong>Attention &amp; Self-Attention</strong> — Nền tảng Transformer</li>
+            <li><strong>Transformer architecture</strong> — Encoder-Decoder</li>
+            <li>Overview: <strong>BERT, GPT</strong></li>
+          </ul>
+          <div class="lesson-demo">🛠 <span>Demo:</span> LSTM dự đoán giá cổ phiếu, Transformer sentiment</div>
+        </div>
+        <div class="lesson" style="grid-column: 1 / -1;">
+          <div class="lesson-head"><span class="lesson-num">BUỔI 15 · FLAGSHIP</span></div>
+          <div class="lesson-title">LLM &amp; Generative AI · RAG · Vector Database</div>
+          <ul>
+            <li><strong>LLM là gì?</strong> GPT-4, Claude, Gemini, Llama</li>
+            <li><strong>Prompt Engineering</strong> — Zero/Few-shot, Chain-of-Thought</li>
+            <li><strong>Embeddings</strong> — Biến text thành vector ngữ nghĩa</li>
+            <li><strong>Vector Database</strong> — Pinecone, ChromaDB, FAISS</li>
+            <li><strong>RAG</strong> (Retrieval Augmented Generation) — Chatbot biết dữ liệu riêng</li>
+            <li><strong>Fine-tuning</strong> vs Prompting — Khi nào dùng cái nào</li>
+            <li>Giới thiệu <strong>LangChain / LlamaIndex</strong></li>
+          </ul>
+          <div class="lesson-demo">🛠 <span>Dự án 4 · Flagship:</span> Chatbot RAG hỏi đáp tài liệu PDF với Claude API</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================= THUẬT TOÁN ========================= -->
+<section id="thuat-toan">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-tag">03 · Thuật toán</div>
+      <h2 class="sec-title">25+ thuật toán cho cả Phân loại &amp; Hồi quy.</h2>
+      <p class="sec-desc">
+        Bao phủ đủ <strong style="color: var(--accent);">Classification, Regression, Clustering, Deep Learning, NLP và Time Series</strong> —
+        giải quyết hầu hết bài toán ML thực tế.
+      </p>
+    </div>
+
+    <div class="algo-cat">
+      <div class="algo-cat-title">Supervised Learning — Phân loại (Classification)</div>
+      <div class="algo-grid">
+        <div class="algo"><div class="algo-no">1</div><div><div class="algo-name">KNN Classifier</div><div class="algo-use">Phân loại theo khoảng cách</div></div><div class="algo-buoi">B1</div></div>
+        <div class="algo"><div class="algo-no">2</div><div><div class="algo-name">Decision Tree</div><div class="algo-use">Cây quyết định</div></div><div class="algo-buoi">B3</div></div>
+        <div class="algo"><div class="algo-no">3</div><div><div class="algo-name">Random Forest</div><div class="algo-use">Ensemble Bagging</div></div><div class="algo-buoi">B3</div></div>
+        <div class="algo"><div class="algo-no">4</div><div><div class="algo-name">Logistic Regression</div><div class="algo-use">Phân loại binary</div></div><div class="algo-buoi">B4</div></div>
+        <div class="algo"><div class="algo-no">5</div><div><div class="algo-name">SVM</div><div class="algo-use">Kernel tricks</div></div><div class="algo-buoi">B4</div></div>
+        <div class="algo"><div class="algo-no">6</div><div><div class="algo-name">Naive Bayes</div><div class="algo-use">Phân loại văn bản</div></div><div class="algo-buoi">B8</div></div>
+        <div class="algo"><div class="algo-no">7</div><div><div class="algo-name">Gradient Boosting</div><div class="algo-use">Ensemble Boosting</div></div><div class="algo-buoi">B6</div></div>
+        <div class="algo"><div class="algo-no">8</div><div><div class="algo-name">XGBoost</div><div class="algo-use">"Vua Kaggle"</div></div><div class="algo-buoi">B6</div></div>
+        <div class="algo"><div class="algo-no">9</div><div><div class="algo-name">AdaBoost</div><div class="algo-use">Boosting cơ bản</div></div><div class="algo-buoi">B6</div></div>
+        <div class="algo"><div class="algo-no">10</div><div><div class="algo-name">MLP / Neural Net</div><div class="algo-use">Deep Learning cơ bản</div></div><div class="algo-buoi">B7</div></div>
+      </div>
+    </div>
+
+    <div class="algo-cat">
+      <div class="algo-cat-title">Supervised Learning — Hồi quy (Regression)</div>
+      <div style="padding: 12px 14px; margin-bottom: 14px; border-radius: 10px; background: rgba(236,72,153,.08); border: 1px dashed rgba(236,72,153,.3); color: var(--ink-dim); font-size: 13px;">
+        🎯 <strong style="color: var(--p7);">Buổi 13 là buổi tổng hợp toàn bộ hồi quy</strong> — học hết 9 thuật toán Regressor + Metrics (MAE/RMSE/R²/MAPE) trong cùng 1 buổi. Linear Regression đã được giới thiệu ở Buổi 1.
+      </div>
+      <div class="algo-grid">
+        <div class="algo"><div class="algo-no">11</div><div><div class="algo-name">Linear Regression</div><div class="algo-use">Dự đoán giá nhà, doanh thu</div></div><div class="algo-buoi">B1 + B13</div></div>
+        <div class="algo"><div class="algo-no">12</div><div><div class="algo-name">KNN Regressor</div><div class="algo-use">Dự đoán theo láng giềng gần</div></div><div class="algo-buoi">B13</div></div>
+        <div class="algo"><div class="algo-no">13</div><div><div class="algo-name">Decision Tree Regressor</div><div class="algo-use">Dự đoán giá trị bằng cây</div></div><div class="algo-buoi">B13</div></div>
+        <div class="algo"><div class="algo-no">14</div><div><div class="algo-name">Random Forest Regressor</div><div class="algo-use">Ensemble Bagging — Regression</div></div><div class="algo-buoi">B13</div></div>
+        <div class="algo"><div class="algo-no">15</div><div><div class="algo-name">Gradient Boosting Regressor</div><div class="algo-use">Boosting cho hồi quy</div></div><div class="algo-buoi">B13</div></div>
+        <div class="algo"><div class="algo-no">16</div><div><div class="algo-name">XGBoost Regressor</div><div class="algo-use">Hồi quy mạnh nhất hiện tại</div></div><div class="algo-buoi">B13</div></div>
+        <div class="algo"><div class="algo-no">17</div><div><div class="algo-name">SVR (Support Vector Regression)</div><div class="algo-use">SVM cho hồi quy</div></div><div class="algo-buoi">B13</div></div>
+        <div class="algo"><div class="algo-no">18</div><div><div class="algo-name">MLP Regressor</div><div class="algo-use">Neural Network cho hồi quy</div></div><div class="algo-buoi">B13</div></div>
+      </div>
+      <div style="margin-top: 14px; font-size: 13px; color: var(--ink-mute);">
+        📊 <strong style="color: var(--ink-dim);">Metrics cho Regression (dạy ở B13):</strong> MAE · MSE · RMSE · R² · MAPE
+      </div>
+    </div>
+
+    <div class="algo-cat">
+      <div class="algo-cat-title">Unsupervised Learning</div>
+      <div class="algo-grid">
+        <div class="algo"><div class="algo-no">19</div><div><div class="algo-name">K-Means Clustering</div><div class="algo-use">Gom nhóm khách hàng</div></div><div class="algo-buoi">B5</div></div>
+        <div class="algo"><div class="algo-no">20</div><div><div class="algo-name">PCA</div><div class="algo-use">Giảm chiều, trực quan hoá</div></div><div class="algo-buoi">B5</div></div>
+      </div>
+    </div>
+
+    <div class="algo-cat">
+      <div class="algo-cat-title">Deep Learning</div>
+      <div class="algo-grid">
+        <div class="algo"><div class="algo-no">21</div><div><div class="algo-name">MLP (Keras)</div><div class="algo-use">Tabular + ảnh</div></div><div class="algo-buoi">B7</div></div>
+        <div class="algo"><div class="algo-no">22</div><div><div class="algo-name">CNN</div><div class="algo-use">Computer Vision</div></div><div class="algo-buoi">B10</div></div>
+      </div>
+    </div>
+
+    <div class="algo-cat">
+      <div class="algo-cat-title">NLP &amp; Time Series (Regression theo thời gian)</div>
+      <div class="algo-grid">
+        <div class="algo"><div class="algo-no">23</div><div><div class="algo-name">TF-IDF</div><div class="algo-use">Text → vector</div></div><div class="algo-buoi">B8</div></div>
+        <div class="algo"><div class="algo-no">24</div><div><div class="algo-name">ARIMA</div><div class="algo-use">Dự đoán nhiệt độ, doanh số</div></div><div class="algo-buoi">B9</div></div>
+        <div class="algo"><div class="algo-no">25</div><div><div class="algo-name">Lag + Rolling Features</div><div class="algo-use">Feature Eng. Time Series</div></div><div class="algo-buoi">B9</div></div>
+      </div>
+    </div>
+
+    <div class="algo-cat">
+      <div class="algo-cat-title" style="color: var(--p7);">AI Hiện đại 2026 — Nâng cao</div>
+      <div style="padding: 12px 14px; margin-bottom: 14px; border-radius: 10px; background: rgba(236,72,153,.08); border: 1px dashed rgba(236,72,153,.3); color: var(--ink-dim); font-size: 13px;">
+        ✨ <strong style="color: var(--p7);">Mới 2026:</strong> Regularization, Transformer, LLM &amp; RAG — những kỹ thuật đang định hình ngành AI hiện tại.
+      </div>
+      <div class="algo-grid">
+        <div class="algo"><div class="algo-no">26</div><div><div class="algo-name">Ridge / Lasso / ElasticNet</div><div class="algo-use">Regression có regularization</div></div><div class="algo-buoi">B13</div></div>
+        <div class="algo"><div class="algo-no">27</div><div><div class="algo-name">Polynomial Regression</div><div class="algo-use">Bắt quan hệ phi tuyến</div></div><div class="algo-buoi">B13</div></div>
+        <div class="algo"><div class="algo-no">28</div><div><div class="algo-name">RNN / LSTM</div><div class="algo-use">Deep Learning cho chuỗi</div></div><div class="algo-buoi">B14</div></div>
+        <div class="algo"><div class="algo-no">29</div><div><div class="algo-name">Transformer / Attention</div><div class="algo-use">Nền tảng NLP hiện đại</div></div><div class="algo-buoi">B14</div></div>
+        <div class="algo"><div class="algo-no">30</div><div><div class="algo-name">LLM (GPT, Claude...)</div><div class="algo-use">Prompt Engineering</div></div><div class="algo-buoi">B15</div></div>
+        <div class="algo"><div class="algo-no">31</div><div><div class="algo-name">RAG + Vector DB</div><div class="algo-use">Chatbot biết dữ liệu riêng</div></div><div class="algo-buoi">B15</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================= CÔNG CỤ ========================= -->
+<section id="cong-cu">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-tag">04 · Công cụ</div>
+      <h2 class="sec-title">Stack công cụ chuẩn industry.</h2>
+      <p class="sec-desc">
+        Toàn bộ thư viện phổ biến nhất trong ML/AI — dùng được ngay trong công việc thực tế.
+      </p>
+    </div>
+
+    <div class="tools-grid">
+      <div class="tool"><div class="tool-name">Python 3.8+</div><div class="tool-purpose">Ngôn ngữ chính</div></div>
+      <div class="tool"><div class="tool-name">NumPy</div><div class="tool-purpose">Tính toán ma trận</div></div>
+      <div class="tool"><div class="tool-name">Pandas</div><div class="tool-purpose">Xử lý dữ liệu bảng</div></div>
+      <div class="tool"><div class="tool-name">Matplotlib · Seaborn</div><div class="tool-purpose">Trực quan hoá</div></div>
+      <div class="tool"><div class="tool-name">scikit-learn</div><div class="tool-purpose">ML algorithms + Pipeline</div></div>
+      <div class="tool"><div class="tool-name">XGBoost</div><div class="tool-purpose">Ensemble Boosting nâng cao</div></div>
+      <div class="tool"><div class="tool-name">TensorFlow · Keras</div><div class="tool-purpose">Deep Learning, CNN</div></div>
+      <div class="tool"><div class="tool-name">NLTK</div><div class="tool-purpose">Tiền xử lý văn bản</div></div>
+      <div class="tool"><div class="tool-name">Streamlit</div><div class="tool-purpose">Web app ML</div></div>
+      <div class="tool"><div class="tool-name">FastAPI</div><div class="tool-purpose">REST API cho model</div></div>
+      <div class="tool"><div class="tool-name">joblib</div><div class="tool-purpose">Lưu / Load model</div></div>
+      <div class="tool"><div class="tool-name">Google Colab</div><div class="tool-purpose">Notebook online miễn phí</div></div>
+      <div class="tool" style="border-color: rgba(236,72,153,.3); background: rgba(236,72,153,.04);"><div class="tool-name" style="color: var(--p7);">Anthropic SDK</div><div class="tool-purpose">Claude API cho LLM (B15)</div></div>
+      <div class="tool" style="border-color: rgba(236,72,153,.3); background: rgba(236,72,153,.04);"><div class="tool-name" style="color: var(--p7);">LangChain</div><div class="tool-purpose">Framework xây LLM app (B15)</div></div>
+      <div class="tool" style="border-color: rgba(236,72,153,.3); background: rgba(236,72,153,.04);"><div class="tool-name" style="color: var(--p7);">ChromaDB / FAISS</div><div class="tool-purpose">Vector Database cho RAG (B15)</div></div>
+      <div class="tool" style="border-color: rgba(236,72,153,.3); background: rgba(236,72,153,.04);"><div class="tool-name" style="color: var(--p7);">Hugging Face</div><div class="tool-purpose">Pre-trained Transformer (B14)</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================= KẾT QUẢ ========================= -->
+<section id="ket-qua">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-tag">05 · Kết quả</div>
+      <h2 class="sec-title">Sau 12 buổi, học viên đạt được gì?</h2>
+    </div>
+
+    <div class="outcomes-grid">
+      <div class="outcome" style="--oc: var(--p1);">
+        <div class="outcome-icon">🧠</div>
+        <h3>Kiến thức</h3>
+        <ul>
+          <li>Hiểu 30+ thuật toán từ ML cổ điển đến LLM</li>
+          <li>Nắm pipeline ML chuẩn từ EDA tới Deploy</li>
+          <li>Phân biệt Supervised / Unsupervised / DL / LLM</li>
+          <li>Hiểu Bagging vs Boosting, MLP vs CNN vs Transformer</li>
+          <li>Hiểu nền toán: Linear Algebra, Gradient Descent</li>
+        </ul>
+      </div>
+      <div class="outcome" style="--oc: var(--p3);">
+        <div class="outcome-icon">⚡</div>
+        <h3>Kỹ năng thực hành</h3>
+        <ul>
+          <li>Xử lý dữ liệu thành thạo bằng Pandas / NumPy</li>
+          <li>Train, tune, đánh giá model với sklearn</li>
+          <li>Xây Neural Network bằng Keras / TensorFlow</li>
+          <li>Deploy model bằng Streamlit &amp; FastAPI</li>
+          <li>Xây Chatbot RAG với Claude API &amp; Vector DB</li>
+        </ul>
+      </div>
+      <div class="outcome" style="--oc: var(--p7);">
+        <div class="outcome-icon">🚀</div>
+        <h3>Sẵn sàng cho</h3>
+        <ul>
+          <li>Thi chứng chỉ ML (Google / AWS / Azure)</li>
+          <li>Tham gia Kaggle Competitions</li>
+          <li>Xây ứng dụng <strong>AI Agent / LLM</strong></li>
+          <li>Học tiếp PyTorch, Fine-tuning, AI Agents</li>
+          <li>Ứng dụng ML &amp; LLM vào công việc thực tế</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================= DỰ ÁN ========================= -->
+<section id="du-an">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-tag">06 · Dự án</div>
+      <h2 class="sec-title">4 dự án thực tế xuyên suốt khoá học.</h2>
+      <p class="sec-desc">
+        Không chỉ học lý thuyết — học viên xây 4 dự án có thể đưa vào portfolio,
+        từ ML cổ điển đến Chatbot RAG dùng LLM.
+      </p>
+    </div>
+
+    <div class="projects-grid">
+      <div class="project">
+        <div class="project-num">01</div>
+        <h3>Dự đoán bệnh tim</h3>
+        <p>End-to-End 8 bước: từ EDA, Feature Engineering, train nhiều model, đến lưu model bằng joblib.</p>
+        <span class="project-tag">Buổi 6 · Ensemble</span>
+      </div>
+      <div class="project">
+        <div class="project-num">02</div>
+        <h3>Phân loại ảnh bằng CNN</h3>
+        <p>Xây CNN từ đầu để phân loại MNIST (&gt;99%) và CIFAR-10 — bước vào Computer Vision.</p>
+        <span class="project-tag">Buổi 10 · CNN</span>
+      </div>
+      <div class="project">
+        <div class="project-num">03</div>
+        <h3>Capstone tự chọn</h3>
+        <p>Học viên chọn bài toán riêng, áp dụng toàn bộ pipeline và deploy thành web app hoàn chỉnh.</p>
+        <span class="project-tag">Buổi 12 · Deploy</span>
+      </div>
+      <div class="project" style="background: linear-gradient(135deg, rgba(236,72,153,.12), rgba(167,139,250,.06)); border-color: rgba(236,72,153,.3);">
+        <div class="project-num" style="background: linear-gradient(135deg, var(--p7), var(--p3)); -webkit-background-clip: text; background-clip: text;">04</div>
+        <h3>Chatbot RAG · Flagship 2026</h3>
+        <p>Xây Chatbot hỏi đáp tài liệu PDF dùng Embeddings, Vector DB &amp; Claude API. Project xịn cho portfolio AI 2026.</p>
+        <span class="project-tag" style="color: var(--p7); background: rgba(236,72,153,.1); border-color: rgba(236,72,153,.3);">Buổi 15 · LLM &amp; RAG</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================= CẤU TRÚC THƯ MỤC ========================= -->
+<section id="cau-truc">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-tag">07 · Tài liệu</div>
+      <h2 class="sec-title">Mỗi buổi có đầy đủ tài liệu, lý thuyết, demo, bài tập.</h2>
+      <p class="sec-desc">
+        Tài liệu được đóng gói chuẩn — sẵn sàng tự học hoặc giảng dạy.
+        <strong style="color: var(--accent);">2 file lý thuyết</strong> + <strong style="color: var(--p1);">2-3 demo code</strong> + <strong style="color: var(--p4);">4-5 bài tập</strong> mỗi buổi.
+      </p>
+    </div>
+
+    <!-- 4 LOẠI TÀI LIỆU MỖI BUỔI -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-bottom: 40px;">
+      <div style="padding: 22px; border-radius: 14px; background: rgba(20,19,32,.6); border: 1px solid var(--line); border-top: 3px solid var(--p1);">
+        <div style="font-size: 24px; margin-bottom: 10px;">📖</div>
+        <div style="font-weight: 700; font-size: 15px; margin-bottom: 6px;">Giáo trình</div>
+        <div style="color: var(--ink-dim); font-size: 13px;">Tóm tắt nội dung, phân bổ thời gian, code snippets minh hoạ. <code style="font-size: 11px; color: var(--p1);">giao_trinh_buoi_XX.md</code></div>
+      </div>
+      <div style="padding: 22px; border-radius: 14px; background: rgba(20,19,32,.6); border: 1px solid var(--line); border-top: 3px solid var(--p3);">
+        <div style="font-size: 24px; margin-bottom: 10px;">📚</div>
+        <div style="font-weight: 700; font-size: 15px; margin-bottom: 6px;">Lý thuyết chi tiết</div>
+        <div style="color: var(--ink-dim); font-size: 13px;">Giải thích sâu từng khái niệm, ví dụ đời thường, câu hỏi kiểm tra rải khắp bài. <code style="font-size: 11px; color: var(--p3);">ly_thuyet_chi_tiet_buoi_XX.md</code></div>
+      </div>
+      <div style="padding: 22px; border-radius: 14px; background: rgba(20,19,32,.6); border: 1px solid var(--line); border-top: 3px solid var(--p4);">
+        <div style="font-size: 24px; margin-bottom: 10px;">💻</div>
+        <div style="font-weight: 700; font-size: 15px; margin-bottom: 6px;">Demo code</div>
+        <div style="color: var(--ink-dim); font-size: 13px;">2-3 file Python chạy được ngay, có chú thích tiếng Việt, tự lưu biểu đồ. <code style="font-size: 11px; color: var(--p4);">demo_XX_*.py</code></div>
+      </div>
+      <div style="padding: 22px; border-radius: 14px; background: rgba(20,19,32,.6); border: 1px solid var(--line); border-top: 3px solid var(--p5);">
+        <div style="font-size: 24px; margin-bottom: 10px;">📝</div>
+        <div style="font-weight: 700; font-size: 15px; margin-bottom: 6px;">Bài tập</div>
+        <div style="color: var(--ink-dim); font-size: 13px;">4-5 bài thực hành tăng dần độ khó ⭐⭐ → ⭐⭐⭐⭐⭐ với gợi ý. <code style="font-size: 11px; color: var(--p5);">bai_tap_buoi_XX.py</code></div>
+      </div>
+    </div>
+
+    <div class="structure">
+<span class="folder">Hoc-May/</span>
+├── <span class="folder">Buoi-01-Gioi-thieu-ML/</span>
+│   ├── <span class="folder">Tai-Lieu/</span>
+│   │   ├── <span class="file">giao_trinh_buoi_01.md</span>           <span class="cmt">← 📖 Giáo trình</span>
+│   │   ├── <span class="file">ly_thuyet_chi_tiet_buoi_01.md</span>   <span class="cmt">← 📚 Lý thuyết chi tiết</span>
+│   │   └── <span class="file">requirements.txt</span>
+│   ├── <span class="folder">Demo/</span>
+│   │   ├── <span class="file">demo_01_*.py</span>                    <span class="cmt">← 💻 Demo 1</span>
+│   │   └── <span class="file">demo_02_*.py</span>                    <span class="cmt">← 💻 Demo 2</span>
+│   ├── <span class="folder">Bai-Tap/</span>
+│   │   └── <span class="file">bai_tap_buoi_01.py</span>              <span class="cmt">← 📝 Bài tập</span>
+│   └── <span class="folder">Colab/</span>
+├── <span class="folder">Buoi-02-Xu-ly-Du-lieu-EDA/</span>
+├── <span class="folder">Buoi-03-Feature-Eng-Tree/</span>
+├── ... <span class="cmt">(Buổi 4 → 12 cấu trúc tương tự)</span>
+├── <span class="folder" style="color: #ec4899;">Buoi-13-Math-Regression-NangCao/</span>   <span class="cmt">← ✨ MỚI · Hồi quy toàn diện (9 regressor, 3 demo)</span>
+├── <span class="folder" style="color: #ec4899;">Buoi-14-RNN-LSTM-Transformer/</span>     <span class="cmt">← ✨ MỚI · Deep Learning chuỗi</span>
+└── <span class="folder" style="color: #ec4899;">Buoi-15-LLM-RAG-GenAI/</span>            <span class="cmt">← ✨ MỚI · FLAGSHIP · LLM &amp; RAG</span>
+    </div>
+
+    <!-- HIGHLIGHT: TÀI LIỆU PHẦN 7 -->
+    <div style="margin-top: 40px; padding: 30px; border-radius: 18px; background: linear-gradient(135deg, rgba(236,72,153,.1), rgba(167,139,250,.05)); border: 1px solid rgba(236,72,153,.3);">
+      <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 16px;">
+        <span style="font-size: 22px;">✨</span>
+        <h3 style="font-size: 18px; font-weight: 700; color: var(--p7);">Tài liệu Phần 7 — AI Hiện đại 2026 (B13–15)</h3>
+      </div>
+      <p style="color: var(--ink-dim); font-size: 14px; margin-bottom: 18px;">
+        3 buổi mới có <strong style="color: var(--ink);">~2,500 dòng lý thuyết chi tiết</strong> với
+        ví dụ số cụ thể, ASCII diagrams, và câu hỏi kiểm tra rải khắp bài.
+      </p>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px;">
+        <div style="padding: 14px; border-radius: 10px; background: rgba(11,10,19,.5); border: 1px solid var(--line-soft);">
+          <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--p7); margin-bottom: 6px;">BUỔI 13 — REGRESSION DEEP DIVE</div>
+          <div style="font-size: 13px; color: var(--ink-dim);">Giáo trình + <strong style="color: var(--ink);">1,020 dòng lý thuyết</strong> · 3 demo · 5 bài tập</div>
+        </div>
+        <div style="padding: 14px; border-radius: 10px; background: rgba(11,10,19,.5); border: 1px solid var(--line-soft);">
+          <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--p7); margin-bottom: 6px;">BUỔI 14 — RNN/LSTM/TRANSFORMER</div>
+          <div style="font-size: 13px; color: var(--ink-dim);">Giáo trình + <strong style="color: var(--ink);">664 dòng lý thuyết</strong> · 2 demo · 4 bài tập</div>
+        </div>
+        <div style="padding: 14px; border-radius: 10px; background: rgba(11,10,19,.5); border: 1px solid var(--line-soft);">
+          <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--p7); margin-bottom: 6px;">BUỔI 15 — LLM &amp; RAG ⭐ FLAGSHIP</div>
+          <div style="font-size: 13px; color: var(--ink-dim);">Giáo trình + <strong style="color: var(--ink);">842 dòng lý thuyết</strong> · 2 demo · 4 bài tập (bài 4 = Final Project)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================= CTA FINAL ========================= -->
+<section id="lien-he">
+  <div class="wrap">
+    <div class="cta-final">
+      <h2>Sẵn sàng bắt đầu hành trình <span class="grad">Machine Learning?</span></h2>
+      <p>
+        15 buổi · ~42 giờ · 30+ thuật toán (Classification, Regression, DL, LLM) ·
+        4 dự án End-to-End — đủ để bạn tự tin bước vào thế giới AI/ML &amp; Generative AI 2026.
+      </p>
+      <div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;">
+        <a href="mailto:aihoclaptrinh@gmail.com" class="btn btn-primary">📧 Đăng ký khoá học</a>
+        <a href="#noi-dung" class="btn btn-ghost">Xem lại nội dung</a>
+      </div>
+      <div class="cta-quote">
+        "Hành trình ngàn dặm bắt đầu từ một bước chân. Khoá học này là bước chân đầu tiên trên con đường AI/ML của bạn." 🚀
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="author">Trường Tấn Nghĩa</div>
+    <div class="meta">
+      Giảng viên Machine Learning · <span>aihoclaptrinh@gmail.com</span>
+    </div>
+    <div class="meta" style="margin-top: 14px; color: var(--ink-mute);">
+      © 2026 · Khoá học Machine Learning &amp; Generative AI · 15 buổi · Tiếng Việt
+    </div>
+  </div>
+</footer>
+
+<a href="index.html" style="position:fixed;left:16px;bottom:16px;z-index:9999;background:#fff;color:#111;font:600 14px/1 system-ui,sans-serif;padding:11px 18px;border-radius:99px;text-decoration:none;box-shadow:0 2px 12px rgba(0,0,0,.35)">Tất cả khóa học</a>
+</body>
+</html>

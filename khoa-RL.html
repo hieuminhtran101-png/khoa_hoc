@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Khoá Học Tăng Cường · Reinforcement Learning · 20 buổi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #05070f;
+      --bg-soft: #0a1020cc;
+      --ink: #e8f0ff;
+      --dim: #9fb0cc;
+      --mute: #64748b;
+      --line: #18223a;
+      --card: #0e1626;
+      --p1: #22d3ee;
+      /* Phần 1 nền tảng */
+      --p2: #2dd4bf;
+      /* Phần 2 model-free */
+      --p3: #a78bfa;
+      /* Phần 3 value deep */
+      --p4: #f59e0b;
+      /* Phần 4 policy deep */
+      --p5: #34d399;
+      /* Phần 5 nâng cao/RLHF */
+      --gold: #fbbf24;
+      --accent: #67e8f9;
+      --mono: 'JetBrains Mono', Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      overflow-x: hidden
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(60% 50% at 80% -5%, #0e2a3a55 0, transparent 60%),
+        radial-gradient(50% 45% at 0% 100%, #1a163a55 0, transparent 55%);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px
+    }
+
+    .mono {
+      font-family: var(--mono)
+    }
+
+    /* HERO */
+    .hero {
+      padding: 88px 0 56px;
+      text-align: center
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      gap: .6em;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 13px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: .5em 1.2em;
+      background: var(--bg-soft)
+    }
+
+    .hero h1 {
+      font-size: clamp(36px, 7vw, 76px);
+      line-height: 1.04;
+      font-weight: 900;
+      letter-spacing: -.02em;
+      margin: 26px 0 10px
+    }
+
+    .hero h1 .grad {
+      background: linear-gradient(110deg, var(--p1), var(--p3) 55%, var(--p4));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent
+    }
+
+    .hero .sub {
+      font-size: clamp(16px, 2.2vw, 22px);
+      color: var(--dim);
+      max-width: 60ch;
+      margin: 0 auto
+    }
+
+    .quote {
+      margin: 26px auto 0;
+      max-width: 64ch;
+      font-size: clamp(15px, 1.9vw, 19px);
+      color: var(--ink);
+      border-left: 3px solid var(--p3);
+      padding-left: 18px;
+      text-align: left;
+      font-style: italic
+    }
+
+    .cta {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 34px
+    }
+
+    .btn {
+      padding: .85em 1.6em;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 15px;
+      border: 1px solid var(--line);
+      transition: .2s
+    }
+
+    .btn.primary {
+      background: linear-gradient(110deg, var(--p1), var(--p3));
+      color: #05121e;
+      border: none
+    }
+
+    .btn.primary:hover {
+      filter: brightness(1.1);
+      transform: translateY(-2px)
+    }
+
+    .btn.ghost:hover {
+      border-color: var(--accent);
+      color: var(--accent)
+    }
+
+    /* STATS */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 46px
+    }
+
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 22px 14px
+    }
+
+    .stat .n {
+      font-family: var(--mono);
+      font-size: clamp(26px, 4vw, 40px);
+      font-weight: 800;
+      background: linear-gradient(120deg, var(--p1), var(--p3));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent
+    }
+
+    .stat .l {
+      font-size: 13px;
+      color: var(--dim);
+      margin-top: 4px
+    }
+
+    /* SECTION */
+    section {
+      padding: 60px 0
+    }
+
+    .sec-label {
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      color: var(--mute)
+    }
+
+    .sec-title {
+      font-size: clamp(26px, 4.2vw, 42px);
+      font-weight: 800;
+      letter-spacing: -.01em;
+      margin: 8px 0 28px;
+      max-width: 22ch
+    }
+
+    .sec-title .grad {
+      background: linear-gradient(110deg, var(--p2), var(--p5));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent
+    }
+
+    /* APPLICATIONS GRID */
+    .apps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px
+    }
+
+    .app {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 24px;
+      transition: .2s
+    }
+
+    .app:hover {
+      transform: translateY(-4px);
+      border-color: #2a3a5a
+    }
+
+    .app .ico {
+      font-size: 30px
+    }
+
+    .app h3 {
+      font-size: 19px;
+      font-weight: 700;
+      margin: 12px 0 6px
+    }
+
+    .app p {
+      font-size: 14.5px;
+      color: var(--dim)
+    }
+
+    /* ROADMAP PHASES */
+    .phase {
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 28px;
+      margin-bottom: 20px;
+      background: linear-gradient(180deg, var(--card), #0a111f);
+      position: relative;
+      overflow: hidden
+    }
+
+    .phase::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: var(--pc)
+    }
+
+    .phase-badge {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: .12em;
+      font-weight: 600;
+      color: var(--pc);
+      border: 1px solid var(--pc);
+      border-radius: 999px;
+      padding: .35em 1em;
+      opacity: .95
+    }
+
+    .phase-title {
+      font-size: clamp(20px, 2.6vw, 28px);
+      font-weight: 800;
+      margin: 14px 0 4px
+    }
+
+    .phase-desc {
+      color: var(--dim);
+      font-size: 15px;
+      margin-bottom: 8px
+    }
+
+    .prof {
+      font-size: 14.5px;
+      color: var(--ink);
+      background: #0b1426;
+      border: 1px dashed var(--line);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin: 14px 0 18px
+    }
+
+    .prof b {
+      color: var(--pc)
+    }
+
+    .lessons {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px
+    }
+
+    .lesson {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      background: #0a1322;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 13px 15px
+    }
+
+    .lesson .num {
+      font-family: var(--mono);
+      font-weight: 800;
+      color: var(--pc);
+      font-size: 14px;
+      flex: none;
+      width: 26px
+    }
+
+    .lesson .body b {
+      font-size: 15px;
+      font-weight: 700
+    }
+
+    .lesson .body span {
+      display: block;
+      font-size: 13px;
+      color: var(--dim);
+      margin-top: 2px
+    }
+
+    .lesson .body .proj {
+      color: var(--gold);
+      font-size: 12.5px
+    }
+
+    /* THREAD MAP */
+    .thread {
+      background: #080f1d;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 26px;
+      overflow-x: auto
+    }
+
+    .thread pre {
+      font-family: var(--mono);
+      font-size: 13px;
+      line-height: 1.9;
+      color: var(--dim);
+      white-space: pre
+    }
+
+    .thread b {
+      color: var(--accent)
+    }
+
+    /* STACK */
+    .stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px
+    }
+
+    .chip {
+      font-family: var(--mono);
+      font-size: 13px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: .5em 1em;
+      color: var(--dim);
+      background: var(--card)
+    }
+
+    .chip b {
+      color: var(--ink)
+    }
+
+    /* CAPSTONE */
+    .caps {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px
+    }
+
+    .cap {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px 14px;
+      text-align: center
+    }
+
+    .cap .ico {
+      font-size: 26px
+    }
+
+    .cap b {
+      display: block;
+      margin-top: 8px;
+      font-size: 14px
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 48px 0 60px;
+      text-align: center;
+      margin-top: 40px
+    }
+
+    footer .big {
+      font-size: clamp(20px, 3vw, 30px);
+      font-weight: 800;
+      max-width: 26ch;
+      margin: 0 auto 10px
+    }
+
+    footer .muted {
+      color: var(--mute);
+      font-size: 14px
+    }
+
+    .pre-line {
+      border: none;
+      border-top: 1px solid var(--line);
+      margin: 0
+    }
+
+    @media(max-width:760px) {
+      .stats {
+        grid-template-columns: repeat(2, 1fr)
+      }
+
+      .apps {
+        grid-template-columns: 1fr
+      }
+
+      .lessons {
+        grid-template-columns: 1fr
+      }
+
+      .caps {
+        grid-template-columns: repeat(2, 1fr)
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ░░ HERO ░░ -->
+  <header class="hero">
+    <div class="wrap">
+      <span class="eyebrow">🎮 Reinforcement Learning · 20 buổi · 100% tiếng Việt</span>
+      <h1>Dạy máy <span class="grad">tự HỌC</span><br>qua THỬ và SAI</h1>
+      <p class="sub">Từ Multi-Armed Bandit đến RLHF — nhánh AI đứng sau AlphaGo, robot tự đi,
+        xe tự lái và chính ChatGPT. Hiểu sâu lý thuyết, code chạy được thật.</p>
+      <p class="quote">"RL không phải về thuật toán — nó về cách RA QUYẾT ĐỊNH dưới sự bất định
+        để tối đa hoá phần thưởng dài hạn. Học xong, bạn THAY ĐỔI cách mình nghĩ về việc ra quyết định."</p>
+      <div class="cta">
+        <a class="btn primary" href="#noidung">Xem lộ trình 20 buổi</a>
+        <a class="btn ghost" href="mailto:aihoclaptrinh@gmail.com">Liên hệ giảng viên</a>
+      </div>
+      <div class="stats">
+        <div class="stat">
+          <div class="n">20</div>
+          <div class="l">Buổi học</div>
+        </div>
+        <div class="stat">
+          <div class="n">20+</div>
+          <div class="l">Thuật toán RL</div>
+        </div>
+        <div class="stat">
+          <div class="n">~60h</div>
+          <div class="l">Thời lượng</div>
+        </div>
+        <div class="stat">
+          <div class="n">5</div>
+          <div class="l">Hướng Capstone</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ░░ ỨNG DỤNG ░░ -->
+  <section id="ungdung">
+    <div class="wrap">
+      <div class="sec-label">RL ở khắp nơi</div>
+      <h2 class="sec-title">Cùng một ý tưởng, <span class="grad">vô vàn ứng dụng.</span></h2>
+      <div class="apps">
+        <div class="app">
+          <div class="ico">🏆</div>
+          <h3>Game vượt con người</h3>
+          <p>AlphaGo, AlphaZero, agent chơi Atari, StarCraft, Dota 2 — RL học từ self-play.</p>
+        </div>
+        <div class="app">
+          <div class="ico">🤖</div>
+          <h3>Robot & Điều khiển</h3>
+          <p>Robot tay máy, chó robot Boston Dynamics, cân bằng, vận động — continuous control (SAC).</p>
+        </div>
+        <div class="app">
+          <div class="ico">💬</div>
+          <h3>Align LLM (RLHF)</h3>
+          <p>ChatGPT, Claude được "dạy theo ý người" bằng RLHF/DPO — đỉnh cao của khoá.</p>
+        </div>
+        <div class="app">
+          <div class="ico">🚗</div>
+          <h3>Xe tự lái & Giao thông</h3>
+          <p>Ra quyết định tuần tự, điều phối đèn giao thông, lập kế hoạch đường đi.</p>
+        </div>
+        <div class="app">
+          <div class="ico">📈</div>
+          <h3>Tài chính & Trading</h3>
+          <p>Quyết định mua/bán, quản lý danh mục, tối ưu thực thi lệnh dưới bất định.</p>
+        </div>
+        <div class="app">
+          <div class="ico">🎯</div>
+          <h3>Khuyến nghị & Quảng cáo</h3>
+          <p>Bandit/contextual bandit tối ưu hiển thị — Netflix, TikTok, Google Ads.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░ VÌ SAO ░░ -->
+  <section id="visao">
+    <div class="wrap">
+      <div class="sec-label">Vì sao khoá này khác</div>
+      <h2 class="sec-title">Một <span class="grad">SỢI DÂY liền mạch</span>, không phải đống thuật toán rời rạc.</h2>
+      <div class="apps">
+        <div class="app">
+          <div class="ico">🧩</div>
+          <h3>Mỗi buổi VÁ buổi trước</h3>
+          <p>Luôn hiểu "vì sao cần cái mới": MC chậm → TD; bảng chết → DQN; variance cao → Actor-Critic...</p>
+        </div>
+        <div class="app">
+          <div class="ico">⌨️</div>
+          <h3>Code from-scratch</h3>
+          <p>Tự tay cài thuật toán bằng NumPy/PyTorch để hiểu GỐC, rồi mới dùng thư viện chuẩn.</p>
+        </div>
+        <div class="app">
+          <div class="ico">🔬</div>
+          <h3>Demo chạy thật, có kiểm thử</h3>
+          <p>Mỗi buổi 2 demo chạy được + self-test; kết quả khớp các hình kinh điển (Sutton & Barto).</p>
+        </div>
+        <div class="app">
+          <div class="ico">🛠️</div>
+          <h3>Bài tập + Dự án thực tế</h3>
+          <p>5 bài tập (⭐→⭐⭐⭐⭐⭐) + 1 dự án sau MỖI buổi; gom mẹo thực chiến ở buổi 17.</p>
+        </div>
+        <div class="app">
+          <div class="ico">📐</div>
+          <h3>Lý thuyết VỮNG</h3>
+          <p>Chứng minh Bellman, contraction, policy gradient... kèm trực giác đời thường dễ hiểu.</p>
+        </div>
+        <div class="app">
+          <div class="ico">🚀</div>
+          <h3>Tới biên giới 2026</h3>
+          <p>MuZero, Offline RL, Multi-agent, RLHF & DPO — những gì đang định hình AI hôm nay.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░ LỘ TRÌNH ░░ -->
+  <section id="noidung">
+    <div class="wrap">
+      <div class="sec-label">Nội dung</div>
+      <h2 class="sec-title">20 buổi · 5 phần · 1 hành trình từ Bandit đến RLHF.</h2>
+
+      <!-- PHẦN 1 -->
+      <div class="phase" style="--pc:var(--p1)">
+        <span class="phase-badge">PHẦN 1 · NỀN TẢNG</span>
+        <div class="phase-title">Bài toán quyết định</div>
+        <div class="phase-desc">Buổi 1–4 · Trực giác + bộ khung toán học của RL</div>
+        <div class="prof">👨‍🏫 <b>Lời thầy:</b> "Trước khi chạy phải biết đi. Phần này xây bộ khung MDP & Bellman — nền
+          móng mà MỌI thuật toán sau đều dựa vào."</div>
+        <div class="lessons">
+          <div class="lesson"><span class="num">01</span>
+            <div class="body"><b>RL & Multi-Armed Bandit</b><span>Khám phá vs khai thác · ε-greedy, UCB,
+                Thompson</span><span class="proj">🎯 Dự án: tối ưu quảng cáo A/B/n</span></div>
+          </div>
+          <div class="lesson"><span class="num">02</span>
+            <div class="body"><b>Contextual Bandit → MDP</b><span>LinUCB · cá nhân hoá · cầu nối tới RL</span><span
+                class="proj">🎯 Dự án: hệ gợi ý cá nhân hoá</span></div>
+          </div>
+          <div class="lesson"><span class="num">03</span>
+            <div class="body"><b>MDP & Phương trình Bellman</b><span>S,A,P,R,γ · V(s), Q(s,a) · Bellman</span><span
+                class="proj">🎯 Dự án: mô hình hoá bài toán thật thành MDP</span></div>
+          </div>
+          <div class="lesson"><span class="num">04</span>
+            <div class="body"><b>Dynamic Programming</b><span>Policy/Value Iteration · GPI</span><span class="proj">🎯
+                Dự án: robot giao hàng tối ưu</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PHẦN 2 -->
+      <div class="phase" style="--pc:var(--p2)">
+        <span class="phase-badge">PHẦN 2 · MODEL-FREE TABULAR</span>
+        <div class="phase-title">Học từ trải nghiệm</div>
+        <div class="phase-desc">Buổi 5–8 · Khi KHÔNG biết luật chơi (P, R)</div>
+        <div class="prof">👨‍🏫 <b>Lời thầy:</b> "Đời thực không cho ta biết trước luật chơi. Phải HỌC từ trải nghiệm —
+          đây là bước nhảy lên RL thật."</div>
+        <div class="lessons">
+          <div class="lesson"><span class="num">05</span>
+            <div class="body"><b>Monte Carlo</b><span>Học từ episode · MC control · Blackjack</span><span
+                class="proj">🎯 Dự án: tối ưu chiến lược game</span></div>
+          </div>
+          <div class="lesson"><span class="num">06</span>
+            <div class="body"><b>TD Learning & SARSA</b><span>Bootstrapping · TD error · on-policy</span><span
+                class="proj">🎯 Dự án: điều hướng có rủi ro</span></div>
+          </div>
+          <div class="lesson"><span class="num">07</span>
+            <div class="body"><b>Q-Learning</b><span>Off-policy · Cliff Walking · Double Q</span><span class="proj">🎯
+                Dự án: agent tự học game lưới</span></div>
+          </div>
+          <div class="lesson"><span class="num">08</span>
+            <div class="body"><b>TD(λ) & Eligibility Traces</b><span>n-step · cầu nối MC↔TD · SARSA(λ)</span><span
+                class="proj">🎯 Dự án: so hội tụ theo λ</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PHẦN 3 -->
+      <div class="phase" style="--pc:var(--p3)">
+        <span class="phase-badge">PHẦN 3 · VALUE-BASED DEEP RL</span>
+        <div class="phase-title">Mạng nơ-ron thay bảng Q</div>
+        <div class="phase-desc">Buổi 9–11 · Khi state quá lớn để lập bảng</div>
+        <div class="prof">👨‍🏫 <b>Lời thầy:</b> "Bảng Q chết với triệu trạng thái. Mạng nơ-ron thay bảng — Deep RL ra
+          đời, và đây là nơi mọi thứ trở nên mạnh mẽ."</div>
+        <div class="lessons">
+          <div class="lesson"><span class="num">09</span>
+            <div class="body"><b>Function Approximation</b><span>Tile coding · deadly triad · Mountain Car</span><span
+                class="proj">🎯 Dự án: tự thiết kế feature</span></div>
+          </div>
+          <div class="lesson"><span class="num">10</span>
+            <div class="body"><b>Deep Q-Network (DQN)</b><span>Experience Replay · Target Network · Atari</span><span
+                class="proj">🎯 Dự án: DQN chơi LunarLander</span></div>
+          </div>
+          <div class="lesson"><span class="num">11</span>
+            <div class="body"><b>DQN Nâng cao → Rainbow</b><span>Double, Dueling, PER, Noisy, Distributional</span><span
+                class="proj">🎯 Dự án: ghép cải tiến, đo độ lợi</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PHẦN 4 -->
+      <div class="phase" style="--pc:var(--p4)">
+        <span class="phase-badge">PHẦN 4 · POLICY-BASED DEEP RL</span>
+        <div class="phase-title">Học thẳng chính sách</div>
+        <div class="phase-desc">Buổi 12–15 · Cho hành động liên tục & policy ngẫu nhiên</div>
+        <div class="prof">👨‍🏫 <b>Lời thầy:</b> "Value-based bó tay với điều khiển liên tục. Policy gradient học THẲNG
+          chính sách — nền tảng của PPO đứng sau RLHF."</div>
+        <div class="lessons">
+          <div class="lesson"><span class="num">12</span>
+            <div class="body"><b>Policy Gradient & REINFORCE</b><span>Định lý PG · baseline giảm variance</span><span
+                class="proj">🎯 Dự án: action rời rạc lớn</span></div>
+          </div>
+          <div class="lesson"><span class="num">13</span>
+            <div class="body"><b>Actor-Critic (A2C/A3C)</b><span>Advantage · GAE · ổn định hơn</span><span
+                class="proj">🎯 Dự án: REINFORCE vs A2C</span></div>
+          </div>
+          <div class="lesson"><span class="num">14</span>
+            <div class="body"><b>PPO & TRPO</b><span>Clipped objective · "quốc dân" của Deep RL</span><span
+                class="proj">🎯 Dự án: PPO cho env tự chọn</span></div>
+          </div>
+          <div class="lesson"><span class="num">15</span>
+            <div class="body"><b>Continuous Control · DDPG/TD3/SAC</b><span>Robot · entropy ·
+                state-of-the-art</span><span class="proj">🎯 Dự án: điều khiển robot tay máy</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PHẦN 5 -->
+      <div class="phase" style="--pc:var(--p5)">
+        <span class="phase-badge">PHẦN 5 · NÂNG CAO & RLHF</span>
+        <div class="phase-title">Biên giới 2026</div>
+        <div class="phase-desc">Buổi 16–20 · Model-based, Offline, Multi-agent, RLHF</div>
+        <div class="prof">👨‍🏫 <b>Lời thầy:</b> "RL hiện đại: học cả mô hình thế giới, học từ data tĩnh, nhiều agent,
+          và ALIGN AI theo ý người. Kết khoá bằng RLHF — đỉnh cao đang định hình AI."</div>
+        <div class="lessons">
+          <div class="lesson"><span class="num">16</span>
+            <div class="body"><b>Model-based · MCTS · MuZero</b><span>Dyna · "tưởng tượng" · AlphaZero</span><span
+                class="proj">🎯 Dự án: agent kiểu AlphaZero thu nhỏ</span></div>
+          </div>
+          <div class="lesson"><span class="num">17</span>
+            <div class="body"><b>Exploration · Reward Shaping · MẸO</b><span>Curiosity/RND · TOÀN BỘ mẹo thực
+                chiến</span><span class="proj">🎯 Dự án: huấn luyện env reward thưa</span></div>
+          </div>
+          <div class="lesson"><span class="num">18</span>
+            <div class="body"><b>Offline RL & Imitation</b><span>BC · DAgger · GAIL · CQL</span><span class="proj">🎯 Dự
+                án: học lái từ demonstration</span></div>
+          </div>
+          <div class="lesson"><span class="num">19</span>
+            <div class="body"><b>Multi-Agent RL</b><span>Self-play · CTDE · QMIX · MADDPG</span><span class="proj">🎯 Dự
+                án: multi-agent đuổi bắt</span></div>
+          </div>
+          <div class="lesson"><span class="num">20</span>
+            <div class="body"><b>RLHF · DPO & CAPSTONE ⭐</b><span>Align LLM · reward model + PPO · DPO</span><span
+                class="proj">🎯 Capstone: 5 hướng lựa chọn</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░ SỢI DÂY ░░ -->
+  <section id="soiday">
+    <div class="wrap">
+      <div class="sec-label">Bản đồ "vá lỗi"</div>
+      <h2 class="sec-title">Mỗi buổi <span class="grad">vá đúng điểm yếu</span> của buổi trước.</h2>
+      <div class="thread">
+        <pre>Bandit ──(thêm ngữ cảnh)──► Contextual Bandit ──(hành động đổi trạng thái)──► <b>MDP</b>
+MDP ──(giải)──► DP ──(không biết model)──► Monte Carlo ──(chờ hết episode)──► <b>TD/SARSA</b>
+SARSA ──(muốn tối ưu)──► Q-Learning ──(MC/TD ở giữa)──► <b>TD(λ)</b>
+TD(λ) ──(bảng không scale)──► Function Approx ──(feature khó)──► <b>DQN</b> ──(cải tiến)──► Rainbow
+Rainbow ──(hành động liên tục)──► Policy Gradient ──(phương sai)──► <b>Actor-Critic</b>
+A2C ──(update an toàn)──► PPO/TRPO ──(continuous chuyên dụng)──► <b>DDPG/TD3/SAC</b>
+SAC ──(tốn mẫu)──► Model-based/MuZero ──(khám phá+reward)──► Tricks
+Tricks ──(chỉ có data)──► Offline/Imitation ──(nhiều agent)──► MARL ──(align AI)──► <b>RLHF/DPO</b></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░ STACK ░░ -->
+  <section id="stack">
+    <div class="wrap">
+      <div class="sec-label">Công cụ</div>
+      <h2 class="sec-title">Stack <span class="grad">2026</span> — chuẩn nghiên cứu & production.</h2>
+      <div class="stack">
+        <span class="chip"><b>NumPy</b> · from-scratch (B1–9)</span>
+        <span class="chip"><b>Matplotlib</b> · trực quan hoá</span>
+        <span class="chip"><b>Gymnasium</b> · môi trường chuẩn</span>
+        <span class="chip"><b>PyTorch</b> · Deep RL (B10+)</span>
+        <span class="chip"><b>Stable-Baselines3</b> · production</span>
+        <span class="chip"><b>CleanRL</b> · cài 1 file dễ đọc</span>
+        <span class="chip"><b>PettingZoo</b> · multi-agent</span>
+        <span class="chip"><b>TRL</b> · RLHF/DPO cho LLM</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░ CAPSTONE ░░ -->
+  <section id="capstone">
+    <div class="wrap">
+      <div class="sec-label">Capstone · Buổi 20</div>
+      <h2 class="sec-title">Chọn 1 hướng — xây <span class="grad">dự án end-to-end.</span></h2>
+      <div class="caps">
+        <div class="cap">
+          <div class="ico">🕹️</div><b>Game AI</b>
+        </div>
+        <div class="cap">
+          <div class="ico">🦾</div><b>Robot Control</b>
+        </div>
+        <div class="cap">
+          <div class="ico">💹</div><b>Trading Bot</b>
+        </div>
+        <div class="cap">
+          <div class="ico">🎬</div><b>Recommendation</b>
+        </div>
+        <div class="cap">
+          <div class="ico">🧠</div><b>LLM Alignment</b>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░ ĐỐI TƯỢNG ░░ -->
+  <section id="doituong">
+    <div class="wrap">
+      <div class="sec-label">Dành cho ai</div>
+      <h2 class="sec-title">Yêu cầu nghiêm túc, <span class="grad">phần thưởng xứng đáng.</span></h2>
+      <div class="apps">
+        <div class="app">
+          <div class="ico">🎓</div>
+          <h3>Sinh viên / Kỹ sư AI</h3>
+          <p>Muốn nắm RL bài bản từ gốc tới SOTA. Cần: Python, xác suất & đại số tuyến tính cơ bản.</p>
+        </div>
+        <div class="app">
+          <div class="ico">🤖</div>
+          <h3>Robotics / Control</h3>
+          <p>Áp dụng RL cho điều khiển và ra quyết định. Cần: nền ML/DL cho phần Deep RL (B10+).</p>
+        </div>
+        <div class="app">
+          <div class="ico">💬</div>
+          <h3>Người làm LLM</h3>
+          <p>Hiểu RLHF/DPO — cách align ChatGPT/Claude. Không cần GPU cho B1–9; B10+ nên có GPU/Colab.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <hr class="pre-line" style="margin-bottom:36px">
+      <p class="big">"Học xong, bạn không chỉ train được agent — bạn THAY ĐỔI cách mình ra quyết định." 🎮</p>
+      <p style="margin:18px 0"><a class="btn primary" href="mailto:aihoclaptrinh@gmail.com">Đăng ký / Liên hệ</a></p>
+      <p class="muted">👨‍🏫 Đứng lớp: <b style="color:var(--ink)">Trường Tấn Nghĩa</b> · RL Researcher &amp; Educator
+        · 3+ năm kinh nghiệm</p>
+      <p class="muted">📧 aihoclaptrinh@gmail.com · 🎓 20 buổi · ~60 giờ · 100% tiếng Việt</p>
+      <p class="muted" style="margin-top:14px;font-family:var(--mono);font-size:12px">Bandit → MDP → DP → MC → TD → DQN
+        → PPO → SAC → MuZero → RLHF/DPO</p>
+    </div>
+  </footer>
+
+<a href="index.html" style="position:fixed;left:16px;bottom:16px;z-index:9999;background:#fff;color:#111;font:600 14px/1 system-ui,sans-serif;padding:11px 18px;border-radius:99px;text-decoration:none;box-shadow:0 2px 12px rgba(0,0,0,.35)">Tất cả khóa học</a>
+</body>
+
+</html>

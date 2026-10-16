@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phân tích dữ liệu — 22 buổi trên dữ liệu thật</title>
+<style>
+/* ══════════════════ TOKENS ══════════════════ */
+:root{
+  --paper:#EDEEE9; --surface:#F6F7F3; --surface-2:#E3E5DC;
+  --ink:#171A16; --ink-2:#4D5348; --ink-3:#7B8175;
+  --line:#D2D5CA; --line-strong:#B6BAAB;
+  --accent:#8F6412; --accent-2:#C79A3E; --accent-wash:#EDE3CC;
+  --verify:#265C4E; --verify-wash:#DCE8E3;
+  --trap:#8E3527; --trap-wash:#F0DDD8;
+  --sans:"Segoe UI",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Roboto,"Noto Sans",Arial,sans-serif;
+  --mono:"Cascadia Mono",Consolas,"SF Mono","DejaVu Sans Mono","Liberation Mono",monospace;
+  --wrap:1120px;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#131610; --surface:#1B1F19; --surface-2:#252A22;
+    --ink:#E9EBE2; --ink-2:#A9B0A0; --ink-3:#7C8374;
+    --line:#2C3129; --line-strong:#3D4339;
+    --accent:#D9A441; --accent-2:#A87D28; --accent-wash:#2A2418;
+    --verify:#6FBBA3; --verify-wash:#17251F;
+    --trap:#DE8071; --trap-wash:#2A1A16;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#131610; --surface:#1B1F19; --surface-2:#252A22;
+  --ink:#E9EBE2; --ink-2:#A9B0A0; --ink-3:#7C8374;
+  --line:#2C3129; --line-strong:#3D4339;
+  --accent:#D9A441; --accent-2:#A87D28; --accent-wash:#2A2418;
+  --verify:#6FBBA3; --verify-wash:#17251F;
+  --trap:#DE8071; --trap-wash:#2A1A16;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:var(--sans); font-size:16px; line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important; transition:none!important}}
+
+.wrap{max-width:var(--wrap); margin-inline:auto; padding-inline:24px}
+
+/* ══════════════════ TYPE ══════════════════ */
+h1,h2,h3{margin:0; text-wrap:balance; letter-spacing:-.022em; font-weight:700; line-height:1.14}
+h1{font-size:clamp(2.1rem,5.4vw,3.7rem); letter-spacing:-.035em}
+h2{font-size:clamp(1.5rem,3vw,2.05rem)}
+h3{font-size:1.02rem; letter-spacing:-.01em}
+p{margin:0}
+
+.eyebrow{
+  font-family:var(--mono); font-size:.7rem; letter-spacing:.16em;
+  text-transform:uppercase; color:var(--ink-3); margin:0 0 14px;
+}
+.lede{font-size:clamp(1.02rem,1.9vw,1.2rem); color:var(--ink-2); max-width:60ch}
+.num{font-family:var(--mono); font-variant-numeric:tabular-nums}
+
+/* ══════════════════ HERO ══════════════════ */
+.hero{padding:64px 0 12px; border-bottom:1px solid var(--line)}
+.hero h1{max-width:19ch}
+.hero .lede{margin-top:20px}
+.rule{
+  height:2px; background:var(--ink); width:64px; margin:0 0 26px;
+}
+
+/* nến: mỗi buổi một cây, chiều cao = số ô thực hành THẬT */
+.chart{margin-top:44px}
+.chart-head{
+  display:flex; justify-content:space-between; align-items:flex-end;
+  gap:16px; flex-wrap:wrap; margin-bottom:10px;
+}
+.chart-head .eyebrow{margin:0}
+.axis-note{font-family:var(--mono); font-size:.68rem; color:var(--ink-3)}
+.candles{
+  display:flex; align-items:flex-end; gap:clamp(3px,.85vw,9px);
+  height:170px; padding:0; margin:0; list-style:none;
+  border-bottom:2px solid var(--ink); position:relative;
+}
+.candles::before{
+  content:""; position:absolute; left:0; right:0; bottom:50%;
+  border-top:1px dashed var(--line-strong);
+}
+.candle{flex:1 1 0; display:flex; align-items:flex-end; height:100%; min-width:0}
+.candle button{
+  width:100%; border:0; padding:0; cursor:pointer; display:block;
+  background:var(--bar); border-radius:1px 1px 0 0;
+  transition:filter .15s ease, transform .15s ease;
+  transform-origin:bottom;
+}
+.candle button:hover,.candle button:focus-visible{filter:brightness(1.18); transform:scaleY(1.04)}
+.candle[data-on="1"] button{box-shadow:inset 0 0 0 2px var(--ink)}
+.ticks{
+  display:flex; gap:clamp(3px,.85vw,9px); margin:7px 0 0; padding:0; list-style:none;
+}
+.ticks li{
+  flex:1 1 0; text-align:center; font-family:var(--mono);
+  font-size:.62rem; color:var(--ink-3); font-variant-numeric:tabular-nums;
+}
+.readout{
+  margin-top:16px; min-height:74px; padding:14px 16px;
+  background:var(--surface); border:1px solid var(--line);
+  display:flex; gap:16px; align-items:baseline; flex-wrap:wrap;
+}
+.readout .rd-n{font-family:var(--mono); font-size:1.5rem; color:var(--accent); font-variant-numeric:tabular-nums}
+.readout .rd-t{font-weight:700; font-size:1.05rem}
+.readout .rd-d{color:var(--ink-2); flex:1 1 300px; min-width:0}
+
+/* ══════════════════ STATS ══════════════════ */
+.stats{
+  display:grid; gap:1px; background:var(--line);
+  border:1px solid var(--line); margin:46px 0 0;
+  grid-template-columns:repeat(auto-fit,minmax(168px,1fr));
+}
+.stat{background:var(--paper); padding:18px 20px}
+.stat b{
+  display:block; font-family:var(--mono); font-size:1.72rem;
+  font-weight:600; letter-spacing:-.03em; font-variant-numeric:tabular-nums;
+}
+.stat span{display:block; font-size:.82rem; color:var(--ink-2); margin-top:3px}
+
+/* ══════════════════ SECTIONS ══════════════════ */
+section{padding:66px 0; border-bottom:1px solid var(--line)}
+.sec-head{max-width:64ch; margin-bottom:34px}
+.sec-head p{margin-top:14px; color:var(--ink-2)}
+
+/* điểm khác biệt */
+.diffs{display:grid; gap:18px; grid-template-columns:repeat(auto-fit,minmax(258px,1fr))}
+.diff{border-top:2px solid var(--accent); padding-top:16px}
+.diff h3{margin-bottom:8px}
+.diff p{color:var(--ink-2); font-size:.94rem}
+.diff .fig{font-family:var(--mono); font-size:1.28rem; color:var(--accent); font-variant-numeric:tabular-nums; display:block; margin-bottom:6px}
+
+/* chương trình */
+.phase{margin-top:40px}
+.phase:first-of-type{margin-top:0}
+.phase-bar{
+  display:flex; align-items:baseline; gap:14px; flex-wrap:wrap;
+  padding-bottom:9px; border-bottom:2px solid var(--ph);
+}
+.phase-bar .ph-n{font-family:var(--mono); font-size:.72rem; letter-spacing:.14em; color:var(--ph)}
+.phase-bar h3{font-size:1.16rem}
+.phase-bar .ph-r{margin-left:auto; font-family:var(--mono); font-size:.72rem; color:var(--ink-3)}
+.lessons{
+  list-style:none; margin:0; padding:0; display:grid; gap:1px;
+  background:var(--line); border:1px solid var(--line); border-top:0;
+}
+.lesson{
+  background:var(--paper); padding:15px 18px;
+  display:grid; grid-template-columns:44px 1fr; gap:0 16px; align-items:baseline;
+}
+.lesson .ln{font-family:var(--mono); font-size:.98rem; color:var(--ph); font-variant-numeric:tabular-nums}
+.lesson h4{margin:0; font-size:1rem; font-weight:700; letter-spacing:-.01em}
+.lesson .trap{
+  grid-column:2; margin-top:5px; font-size:.9rem; color:var(--ink-2);
+  display:flex; gap:9px; align-items:baseline;
+}
+.tag{
+  font-family:var(--mono); font-size:.6rem; letter-spacing:.1em;
+  text-transform:uppercase; padding:2px 6px; white-space:nowrap;
+  border:1px solid currentColor; flex:none;
+}
+.tag.t-trap{color:var(--trap); background:var(--trap-wash)}
+.tag.t-ok{color:var(--verify); background:var(--verify-wash)}
+
+/* dữ liệu thật */
+.data-grid{display:grid; gap:34px; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); align-items:start}
+@media (max-width:800px){.data-grid{grid-template-columns:1fr}}
+.tbl{width:100%; border-collapse:collapse; font-size:.94rem}
+.tbl caption{
+  text-align:left; font-family:var(--mono); font-size:.7rem; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--ink-3); padding-bottom:10px;
+}
+.tbl th,.tbl td{padding:9px 10px; border-bottom:1px solid var(--line); text-align:left}
+.tbl th{font-weight:600; color:var(--ink-2); font-size:.86rem}
+.tbl th:last-child{text-align:right}
+.tbl td:last-child{
+  text-align:right; font-family:var(--mono); font-variant-numeric:tabular-nums; white-space:nowrap;
+}
+.tbl tr:last-child td{border-bottom:0}
+.tbl .hi td{color:var(--accent); font-weight:600}
+
+.rounds{list-style:none; margin:0; padding:0; counter-reset:r}
+.rounds li{
+  counter-increment:r; padding:13px 0 13px 46px; position:relative;
+  border-bottom:1px solid var(--line); font-size:.94rem; color:var(--ink-2);
+}
+.rounds li:last-child{border-bottom:0}
+.rounds li::before{
+  content:"VÒNG " counter(r); position:absolute; left:0; top:15px;
+  font-family:var(--mono); font-size:.56rem; letter-spacing:.08em; color:var(--ink-3);
+  writing-mode:horizontal-tb;
+}
+.rounds li b{color:var(--ink)}
+.callout{
+  margin-top:22px; padding:18px 20px; background:var(--surface);
+  border-left:3px solid var(--trap); font-size:.95rem; color:var(--ink-2);
+}
+.callout b{color:var(--ink)}
+
+/* làm được gì */
+.can{
+  list-style:none; margin:0; padding:0; display:grid; gap:11px;
+  grid-template-columns:repeat(auto-fit,minmax(290px,1fr));
+}
+.can li{
+  display:grid; grid-template-columns:auto 1fr; gap:12px; align-items:baseline;
+  font-size:.95rem; padding-bottom:11px; border-bottom:1px solid var(--line);
+}
+.can .ck{font-family:var(--mono); color:var(--verify); font-size:.9rem}
+.can .src{font-family:var(--mono); font-size:.68rem; color:var(--ink-3); display:block; margin-top:2px}
+
+/* cấu trúc */
+.files{
+  background:var(--surface); border:1px solid var(--line); padding:20px 22px;
+  font-family:var(--mono); font-size:.83rem; line-height:1.85; overflow-x:auto;
+  color:var(--ink-2); white-space:pre;
+}
+.files b{color:var(--ink); font-weight:600}
+.files i{color:var(--accent); font-style:normal}
+
+/* nguyên tắc */
+.creed{display:grid; gap:0; margin-top:8px}
+.creed li{
+  list-style:none; display:grid; grid-template-columns:38px 1fr; gap:16px;
+  padding:20px 0; border-bottom:1px solid var(--line); align-items:baseline;
+}
+.creed li:last-child{border-bottom:0}
+.creed .cn{font-family:var(--mono); font-size:1.15rem; color:var(--accent)}
+.creed strong{font-size:1.1rem; letter-spacing:-.015em; display:block}
+.creed span{color:var(--ink-2); font-size:.94rem; display:block; margin-top:5px}
+
+footer{padding:44px 0 60px; color:var(--ink-3); font-size:.86rem}
+footer .disc{
+  border:1px solid var(--line); background:var(--surface);
+  padding:16px 18px; margin-bottom:22px; color:var(--ink-2); max-width:72ch;
+}
+footer .disc b{color:var(--trap)}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════ HERO ══════════════════ -->
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Giáo trình · 22 buổi · Tiếng Việt</p>
+    <div class="rule"></div>
+    <h1>Phân tích dữ liệu, dạy trên dữ liệu thật và những con số bẽ bàng của nó</h1>
+    <p class="lede">
+      Từ người mới hoàn toàn đến analyst làm được việc. Mỗi con số trong giáo trình
+      là kết quả chạy thật — không ước lượng, không làm tròn cho đẹp. Kể cả khi
+      kết quả nói rằng bài toán <em>không giải được</em>.
+    </p>
+
+    <div class="chart">
+      <div class="chart-head">
+        <p class="eyebrow">22 buổi · chiều cao = số ô thực hành</p>
+        <p class="axis-note">di chuột hoặc bấm vào một cột</p>
+      </div>
+      <ul class="candles" id="candles"></ul>
+      <ul class="ticks" id="ticks"></ul>
+      <div class="readout" id="readout" aria-live="polite">
+        <span class="rd-n">—</span>
+        <span class="rd-t">Chọn một buổi để xem nội dung</span>
+        <span class="rd-d">Cột càng cao, buổi đó càng nhiều thực hành trong notebook.</span>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b>402</b><span>ô thực hành, chạy hết, 0 lỗi</span></div>
+      <div class="stat"><b>229</b><span>cặp coin dữ liệu giá thật</span></div>
+      <div class="stat"><b>243</b><span>cặp đã ngừng giao dịch</span></div>
+      <div class="stat"><b>182.160</b><span>lệnh trong kho SQL</span></div>
+      <div class="stat"><b>16.913</b><span>dòng giáo trình</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- ══════════════════ KHÁC BIỆT ══════════════════ -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Vì sao khoá này khác</p>
+      <h2>Phần lớn khoá học dạy bạn tìm ra kết quả. Khoá này dạy bạn kiểm tra xem kết quả đó có thật không.</h2>
+    </div>
+    <div class="diffs">
+      <div class="diff">
+        <span class="fig">+7409%</span>
+        <h3>Dữ liệu thật, không phải Titanic</h3>
+        <p>Kho 170&nbsp;MB tải từ API công khai. Phân tích thô đầu tiên trên nó cho ra
+        con số vô nghĩa này — phải qua ba vòng làm sạch mới dùng được.</p>
+      </div>
+      <div class="diff">
+        <span class="fig">0,515 → 0,964</span>
+        <h3>Bạn tự tay tạo ra lỗi</h3>
+        <p>Buổi 15 bắt bạn quên một dòng <span class="num">.shift(1)</span> và xem R²
+        nhảy vọt. Bạn sẽ nhận ra cảm giác “kết quả đẹp bất thường” khi gặp ngoài đời.</p>
+      </div>
+      <div class="diff">
+        <span class="fig">25/100</span>
+        <h3>Giới hạn là phần chấm nặng nhất</h3>
+        <p>Trong thang chấm README của buổi 22, mục “giới hạn” chiếm điểm cao nhất.
+        Gần như không ứng viên nào viết nó.</p>
+      </div>
+      <div class="diff">
+        <span class="fig">8/8</span>
+        <h3>Có bài kết luận “không tìm thấy”</h3>
+        <p>Một dự án chứng minh bài toán không giải được, có phương pháp chặt chẽ,
+        được chấm cao hơn một dự án khoe R²&nbsp;=&nbsp;0,95 do rò rỉ dữ liệu.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ CHƯƠNG TRÌNH ══════════════════ -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Chương trình</p>
+      <h2>Năm phần, hai mươi hai buổi</h2>
+      <p>Mỗi buổi có giáo trình, lý thuyết chi tiết, slide, notebook Colab và bài tập.
+      Dòng dưới mỗi buổi là <em>cạm bẫy</em> mà buổi đó tồn tại để dạy.</p>
+    </div>
+    <div id="syllabus"></div>
+  </div>
+</section>
+
+<!-- ══════════════════ DỮ LIỆU THẬT ══════════════════ -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Kho dữ liệu thực chiến</p>
+      <h2>Dữ liệu thật không cho câu trả lời gọn gàng — và đó là bài học</h2>
+    </div>
+    <div class="data-grid">
+      <div>
+        <table class="tbl">
+          <caption>Đo được từ chính kho dữ liệu này</caption>
+          <thead><tr><th scope="col">Phát hiện</th><th scope="col">Con số</th></tr></thead>
+          <tbody>
+            <tr><td>Cặp USDT trên sàn đã ngừng giao dịch</td><td>33,2%</td></tr>
+            <tr><td>Coin niêm yết đầu 2021 đang thua lỗ</td><td>77%</td></tr>
+            <tr><td>Trong đó mất hơn 90% giá trị</td><td>24%</td></tr>
+            <tr><td>Số coin có lãi</td><td>23%</td></tr>
+            <tr class="hi"><td>COCOSUSDT “tăng” — thực ra đổi mệnh giá 1:1000</td><td>+727.950%</td></tr>
+          </tbody>
+        </table>
+        <div class="callout">
+          <b>Và kết quả không như sách vở.</b> Thiên lệch sống sót đo được chỉ
+          +2,7 điểm phần trăm, vì trạng thái “đã ngừng” của sàn trộn lẫn coin
+          <em>chết thật</em> với coin <em>đổi mã</em>. Giáo trình giữ nguyên sự thật đó
+          và dạy câu trả lời trung thực: <b>“với dữ liệu này, tôi không đo được
+          hiệu ứng đó một cách đáng tin.”</b>
+        </div>
+      </div>
+      <div>
+        <p class="eyebrow">Ba vòng làm sạch mới ra số dùng được</p>
+        <ol class="rounds">
+          <li>Loại <b>token đòn bẩy</b> (UP/DOWN) — sản phẩm sàn đã khai tử,
+              không phải coin đầu tư.</li>
+          <li>Loại <b>stablecoin</b> — giá luôn quanh 1 đô, kéo lệch mọi thống kê.</li>
+          <li>Phát hiện <b>đổi mệnh giá</b> — giá nhảy 1.294 lần trong một ngày,
+              kèm ba nến bị thiếu do ngừng giao dịch để gộp token.</li>
+        </ol>
+        <div class="callout" style="border-left-color:var(--accent)">
+          SQL đúng cú pháp. Chạy không báo lỗi. Kết quả hoàn toàn sai.
+          <b>Chỉ kiến thức lĩnh vực mới cứu được bạn</b> — và đó là thứ
+          không khoá học nào dạy được bằng dữ liệu sạch.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ LÀM ĐƯỢC GÌ ══════════════════ -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Đầu ra</p>
+      <h2>Học xong bạn làm được</h2>
+    </div>
+    <ul class="can" id="outcomes"></ul>
+    <div class="callout" style="margin-top:30px">
+      <b>Và điều bạn chưa có, giáo trình nói thẳng:</b> kinh nghiệm với dữ liệu nội bộ
+      của một tổ chức thật, kinh nghiệm bị phản biện bởi người biết nhiều hơn mình,
+      và hiểu biết nghiệp vụ của ngành cụ thể. Ba thứ đó chỉ có khi đi làm —
+      buổi 22 nói rõ điều này thay vì giấu.
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ CẤU TRÚC ══════════════════ -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Cách học</p>
+      <h2>Mỗi buổi năm tài liệu, đọc theo thứ tự</h2>
+    </div>
+    <div class="files"><b>Buoi-XX-Ten-Buoi/</b>
+├── <b>Tai-Lieu/</b>
+│   ├── giao_trinh_buoi_XX.md          <i>① nội dung chính — đọc trước</i>
+│   ├── ly_thuyet_chi_tiet_buoi_XX.md  <i>③ đào sâu — đọc sau khi thực hành</i>
+│   └── slide_buoi_XX.html             <i>④ trình chiếu — ôn lại</i>
+├── <b>Colab/</b>
+│   └── buoi_XX_DA.ipynb               <i>② tự chạy, tự sửa, tự phá</i>
+└── <b>Bai-Tap/</b>
+    └── bai_tap_buoi_XX.md             <i>⑤ làm xong mới sang buổi sau</i></div>
+    <p class="lede" style="margin-top:22px">
+      Mọi con số trong giáo trình là output thật của notebook. Mỗi notebook được
+      chạy đủ từ đầu tới cuối trước khi phát hành — 402 ô, 0 lỗi.
+    </p>
+  </div>
+</section>
+
+<!-- ══════════════════ NGUYÊN TẮC ══════════════════ -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Nguyên tắc xuyên suốt</p>
+      <h2>Nếu chỉ nhớ được ba điều</h2>
+    </div>
+    <ul class="creed">
+      <li><span class="cn">01</span><div>
+        <strong>Câu hỏi trước dữ liệu. Luôn luôn.</strong>
+        <span>Ai sẽ ra quyết định gì dựa trên kết quả này? Không trả lời được thì chưa bắt đầu phân tích.</span>
+      </div></li>
+      <li><span class="cn">02</span><div>
+        <strong>Đường cơ sở trước mô hình. Luôn luôn.</strong>
+        <span>“RMSE = 0,023” không nói lên điều gì. “Tốt hơn đường cơ sở ngây thơ 4%” thì có.</span>
+      </div></li>
+      <li><span class="cn">03</span><div>
+        <strong>Nói ra giới hạn trước khi người khác phát hiện.</strong>
+        <span>Đây là thứ phân biệt analyst với người chạy code — và là phần khó nhất của khoá.</span>
+      </div></li>
+    </ul>
+    <div class="callout" style="border-left-color:var(--verify); margin-top:26px">
+      <b>“Tôi không biết”</b> và <b>“dữ liệu không đủ để trả lời câu này”</b>
+      là những câu trả lời chuyên nghiệp. Người nói được hai câu đó
+      là người đáng tin nhất trong phòng họp.
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="disc">
+      <b>Không phải lời khuyên đầu tư.</b> Mọi phân tích thị trường trong khoá học này
+      là công việc phân tích dữ liệu phục vụ học tập và nghiên cứu. Hiệu quả quá khứ
+      không bảo đảm cho tương lai. Khoá học không dạy viết bot giao dịch tự động.
+    </div>
+    <p>Dữ liệu giá và thông tin sàn tải từ API công khai (Binance, CoinGecko), không cần khoá API.
+    Lớp dữ liệu khách hàng trong kho là <strong>mô phỏng</strong> — không có người thật nào trong đó.</p>
+  </div>
+</footer>
+
+<script>
+/* ══════ dữ liệu khoá học ══════ */
+const PHASES = [
+  {n:"Phần 1", t:"Nền tảng", r:"Buổi 1–5",   c:"#8F6412", cd:"#D9A441"},
+  {n:"Phần 2", t:"Dữ liệu thị trường", r:"Buổi 6–10", c:"#265C4E", cd:"#6FBBA3"},
+  {n:"Phần 3", t:"Suy luận & cạm bẫy", r:"Buổi 11–14", c:"#8E3527", cd:"#DE8071"},
+  {n:"Phần 4", t:"Sản phẩm", r:"Buổi 15–18", c:"#3F5578", cd:"#8AA6D0"},
+  {n:"Phần 5", t:"Thực chiến & nghề nghiệp", r:"Buổi 19–22", c:"#5B4470", cd:"#B294D4"}
+];
+const L = [
+ [1,0,15,"Tư duy phân tích","Một chỉ số phải có đủ sáu phần — kể cả múi giờ"],
+ [2,0,29,"SQL cho analyst","JOIN nhân dòng làm mọi con số tổng thổi phồng"],
+ [3,0,24,"Python & pandas","SettingWithCopy sửa bản sao, không sửa dữ liệu gốc"],
+ [4,0,18,"Thống kê mô tả","Cắt ngoại lai là xoá đúng thứ mình cần đo"],
+ [5,0,15,"Trực quan & kể chuyện","Trục không bắt đầu từ 0 biến 2% thành một cú vọt"],
+ [6,1,17,"Dữ liệu thị trường","Nến cuối cùng chưa đóng — giá còn đổi trước mắt bạn"],
+ [7,1,18,"Làm sạch thị trường","Thiên lệch sống sót không sửa được bằng thuật toán"],
+ [8,1,17,"Chuỗi thời gian","Hồi quy giá theo giá cho tương quan giả gần như luôn luôn"],
+ [9,1,15,"Phân tích on-chain","Chỉ số on-chain dựa trên phỏng đoán, không phải phép đếm"],
+ [10,1,19,"Rủi ro & danh mục","Tương quan gãy đúng lúc bạn cần nó nhất"],
+ [11,2,17,"Suy luận & p-hacking","Thử 100 giả thuyết thì 99,4% lần tìm được “phát hiện”"],
+ [12,2,17,"Nhân quả","Kiểm soát biến đụng độ TẠO RA tương quan không hề tồn tại"],
+ [13,2,32,"Backtest thảm hoạ","Tự xây một chiến lược siêu lợi nhuận rồi tự tay phá nó"],
+ [14,2,19,"Bất thường & gian lận","Chọn ngưỡng bằng tiền, không bằng F1 — chênh 62% chi phí"],
+ [15,3,17,"Mô hình dự báo","Quên một dòng .shift(1) đẩy R² từ 0,515 lên 0,964"],
+ [16,3,17,"Dashboard & BI","Ba định nghĩa doanh thu, cả ba đều đúng, chênh 16,4%"],
+ [17,3,18,"Pipeline & chất lượng","Mất ba ngày dữ liệu vượt qua mọi kiểm tra từng dòng"],
+ [18,3,18,"Capstone","Mục giới hạn đặt ở phần ba, không phải cuối báo cáo"],
+ [19,4,21,"SQL thực chiến","Ba định dạng ngày trong cùng một cột, không ai báo bạn"],
+ [20,4,16,"Thu thập dữ liệu","Quên dấu “+1” khi phân trang là trùng một dòng mỗi lần"],
+ [21,4,11,"Power BI","Không đánh dấu bảng ngày thì hàm thời gian sai lặng lẽ"],
+ [22,4,12,"Portfolio & xin việc","Mục giới hạn chiếm 25/100 điểm chấm hồ sơ"]
+];
+const OUT = [
+ ["Viết SQL trên dữ liệu bẩn thật — ba định dạng ngày, bản trùng, khoá mồ côi","Buổi 2, 19"],
+ ["Tự cào dữ liệu từ sàn: REST phân trang và WebSocket thời gian thực","Buổi 20"],
+ ["Đọc một báo cáo và chỉ ra chính xác chỗ nó nói dối","Buổi 5, 11, 12"],
+ ["Nhận ra rò rỉ dữ liệu, p-hacking, thiên lệch sống sót — kể cả của chính mình","Buổi 7, 11, 15"],
+ ["Dựng dashboard bằng cả Power BI lẫn Streamlit, biết khi nào dùng cái nào","Buổi 16, 21"],
+ ["Dựng pipeline có kiểm tra chất lượng và cảnh báo khi dữ liệu cũ","Buổi 17, 20"],
+ ["Đo rủi ro danh mục và nói rõ phép đo đó không nhìn thấy gì","Buổi 10, 13"],
+ ["Nói “cái này không đoán được” và chứng minh được điều đó","Buổi 15, 18"],
+ ["Dựng portfolio ba dự án và CV một trang, luyện 30 câu phỏng vấn","Buổi 22"]
+];
+
+/* ══════ dựng biểu đồ nến ══════ */
+const dark = () => document.documentElement.dataset.theme === "dark" ||
+  (!document.documentElement.dataset.theme && matchMedia("(prefers-color-scheme:dark)").matches);
+const col = p => dark() ? PHASES[p].cd : PHASES[p].c;
+
+const max = Math.max(...L.map(l => l[2]));
+const cEl = document.getElementById("candles");
+const tEl = document.getElementById("ticks");
+const rEl = document.getElementById("readout");
+
+L.forEach(([n, p, cells, title, trap]) => {
+  const li = document.createElement("li");
+  li.className = "candle";
+  const b = document.createElement("button");
+  b.type = "button";
+  b.style.height = (22 + 78 * cells / max) + "%";
+  b.style.setProperty("--bar", col(p));
+  b.setAttribute("aria-label", `Buổi ${n}: ${title} — ${cells} ô thực hành`);
+  const show = () => {
+    document.querySelectorAll(".candle").forEach(x => x.dataset.on = "0");
+    li.dataset.on = "1";
+    rEl.innerHTML =
+      `<span class="rd-n">${String(n).padStart(2,"0")}</span>` +
+      `<span class="rd-t">${title}</span>` +
+      `<span class="rd-d">${trap} · <span class="num">${cells}</span> ô thực hành · ${PHASES[p].t}</span>`;
+  };
+  b.addEventListener("mouseenter", show);
+  b.addEventListener("focus", show);
+  b.addEventListener("click", show);
+  li.appendChild(b);
+  cEl.appendChild(li);
+
+  const t = document.createElement("li");
+  t.textContent = n % 2 ? n : "";
+  tEl.appendChild(t);
+});
+matchMedia("(prefers-color-scheme:dark)").addEventListener("change", () => {
+  document.querySelectorAll(".candle button").forEach((b, i) =>
+    b.style.setProperty("--bar", col(L[i][1])));
+});
+
+/* ══════ dựng chương trình ══════ */
+const sEl = document.getElementById("syllabus");
+PHASES.forEach((ph, i) => {
+  const d = document.createElement("div");
+  d.className = "phase";
+  d.style.setProperty("--ph", dark() ? ph.cd : ph.c);
+  const rows = L.filter(l => l[1] === i).map(([n,,cells,title,trap]) => `
+    <li class="lesson">
+      <span class="ln">${String(n).padStart(2,"0")}</span>
+      <h4>${title}</h4>
+      <p class="trap"><span class="tag t-trap">Cạm bẫy</span><span>${trap}</span></p>
+    </li>`).join("");
+  d.innerHTML = `
+    <div class="phase-bar">
+      <span class="ph-n">${ph.n.toUpperCase()}</span>
+      <h3>${ph.t}</h3>
+      <span class="ph-r">${ph.r}</span>
+    </div>
+    <ul class="lessons">${rows}</ul>`;
+  sEl.appendChild(d);
+});
+matchMedia("(prefers-color-scheme:dark)").addEventListener("change", () => {
+  document.querySelectorAll(".phase").forEach((d, i) =>
+    d.style.setProperty("--ph", dark() ? PHASES[i].cd : PHASES[i].c));
+});
+
+/* ══════ đầu ra ══════ */
+const oEl = document.getElementById("outcomes");
+OUT.forEach(([txt, src]) => {
+  const li = document.createElement("li");
+  li.innerHTML = `<span class="ck">✓</span><span>${txt}<span class="src">${src}</span></span>`;
+  oEl.appendChild(li);
+});
+</script>
+<a href="index.html" style="position:fixed;left:16px;bottom:16px;z-index:9999;background:#fff;color:#111;font:600 14px/1 system-ui,sans-serif;padding:11px 18px;border-radius:99px;text-decoration:none;box-shadow:0 2px 12px rgba(0,0,0,.35)">Tất cả khóa học</a>
+</body>
+</html>

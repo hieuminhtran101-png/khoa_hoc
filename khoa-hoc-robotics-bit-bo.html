@@ -131,7 +131,7 @@ footer{text-align:center;padding:54px 22px;font-weight:800;color:var(--soft)}
   <span class="kick">Giáo trình robotics cho học sinh tiểu học</span>
   <h1>Biệt đội Kỹ sư Nhí <span>Cứu Hành tinh Bít-Bô</span></h1>
   <p class="sub">Một đêm nọ, Bác Bug lẻn vào và làm cả hành tinh robot "ngủ đông". Mỗi buổi học là một nhiệm vụ, và mỗi nhiệm vụ đánh thức thêm một vùng của Bít-Bô.</p>
-  <div class="chips"><b>16 buổi</b><b>Lớp 1–5</b><b>Từ con số 0</b><b>Học qua phiêu lưu</b></div>
+  <div class="chips"><b>16 buổi</b><b>Lớp 1–5</b><b>5–7 em mỗi lớp</b><b>Từ con số 0</b><b>Học qua phiêu lưu</b></div>
  </div>
  <svg class="planet" viewBox="0 0 400 400" role="img" aria-label="Hành tinh Bít-Bô, các vùng đang sáng dần">
   <circle cx="200" cy="205" r="150" fill="#2c2a6b" stroke="#fff" stroke-width="4"/>
@@ -152,9 +152,9 @@ footer{text-align:center;padding:54px 22px;font-weight:800;color:var(--soft)}
 <section id="tong-quan"><div class="sh"><span class="num" style="--c:var(--y)">1</span><h2>Tổng quan khóa học</h2></div>
  <p class="lead">Khóa học dành cho các em chưa biết gì về robot. Các em là Kỹ sư cứu hộ, thầy là Chỉ huy Căn cứ.</p>
  <div class="facts">
-  <div class="card fact" style="--c:#ffd25e"><b>16</b><span>buổi, 1 buổi/tuần</span></div>
+  <div class="card fact" style="--c:#ffd25e"><b>16</b><span>buổi, 2 buổi/tuần (8 tuần)</span></div>
   <div class="card fact" style="--c:#7fe0cf"><b>60–90'</b><span>mỗi buổi</span></div>
-  <div class="card fact" style="--c:#ff9dbb"><b>12–16</b><span>em/lớp, 1 thầy + 1 trợ giảng</span></div>
+  <div class="card fact" style="--c:#ff9dbb"><b>5–7</b><span>em/lớp, 1 thầy dạy chính + 1 trợ giảng</span></div>
   <div class="card fact" style="--c:#aebaff"><b>1–5</b><span>lớp, chia nhóm 1–3 và 4–5</span></div>
  </div>
  <p class="lead" style="margin:22px 0 0">Sản phẩm cuối khóa: robot do nhóm tự thiết kế, tự lập trình, trình diễn trong Ngày hội Robot.</p>
@@ -199,7 +199,7 @@ footer{text-align:center;padding:54px 22px;font-weight:800;color:var(--soft)}
 </section>
 
 <section id="buoi-hoc"><div class="sh"><span class="num" style="--c:var(--g)">7</span><h2>Khung một buổi học</h2></div>
- <p class="lead">Mọi buổi đều theo một nhịp: mở bằng bí ẩn, đoán trước, làm theo đội, và bỏ lửng một bí ẩn cho tuần sau.</p>
+ <p class="lead">Mọi buổi đều theo một nhịp: mở bằng bí ẩn, đoán trước, làm theo đội, và bỏ lửng một bí ẩn cho buổi sau.</p>
  <div class="time">
   <div style="flex:5;--c:#ff9dbb"><b>5'</b>Tín hiệu từ Bít-Bô</div><div style="flex:5;--c:#ffd25e"><b>5'</b>Đoán trước, cược Xu</div><div style="flex:10;--c:#7fe0cf"><b>10'</b>Khám phá</div><div style="flex:30;--c:#aebaff"><b>35–45'</b>Nhiệm vụ theo đội</div><div style="flex:10;--c:#ffd25e"><b>10'</b>Báo cáo căn cứ</div><div style="flex:5;--c:#ff9dbb"><b>5'</b>Cliffhanger</div>
  </div>
@@ -232,7 +232,7 @@ const flow=(a,cs)=>a.map((x,i)=>`<li style="--c:${cs[i%cs.length]}">${x}</li>`).
 const PC=['#ffd25e','#7fe0cf','#ff9dbb','#aebaff','#ffd25e'];
 $('princ').innerHTML=flow(['Trải nghiệm','Nảy sinh câu hỏi','Khám phá','Giải thích','Thực hành'],PC);
 $('five').innerHTML=flow(['Nhìn','Sờ','Đoán','Thử','Kể'],PC);
-$('psy').innerHTML=[['🔍','Tò mò khi có "khoảng trống"','Mỗi buổi mở bằng một bí ẩn, chỉ giải đáp ở cuối phần thực hành.'],['🎯','Muốn đoán trước','Luôn hỏi "Em đoán chuyện gì sẽ xảy ra?" trước khi thử. Đoán sai cũng vui.'],['🦸','Muốn là nhân vật quan trọng','Các em là Kỹ sư cứu hộ có chức danh, thẻ bài và nhiệm vụ riêng.'],['⚡','Thích thắng nhanh','10 phút đầu luôn có chiến thắng nhỏ: thứ gì đó sáng, kêu hoặc chạy.'],['🐛','Sợ sai, sợ bị chê','Lỗi là "Bác Bug", con sâu tinh nghịch. Bắt được Bác Bug thì được điểm.'],['✋','Muốn được chọn','Các em tự đặt tên robot, tự chọn nhiệm vụ và màu đội.'],['🃏','Thích sưu tầm','Thẻ bài, huy hiệu và bản đồ hành trình để thu thập đủ bộ.'],['📺','Muốn nhớ lâu','Cuối buổi bỏ lửng một bí ẩn cho tuần sau, như tập phim hay.']].map((a,i)=>`<div class="card" style="border-top:10px solid ${C[i%4]}"><span class="ico">${a[0]}</span><h3>${a[1]}</h3><p>${a[2]}</p></div>`).join('');
+$('psy').innerHTML=[['🔍','Tò mò khi có "khoảng trống"','Mỗi buổi mở bằng một bí ẩn, chỉ giải đáp ở cuối phần thực hành.'],['🎯','Muốn đoán trước','Luôn hỏi "Em đoán chuyện gì sẽ xảy ra?" trước khi thử. Đoán sai cũng vui.'],['🦸','Muốn là nhân vật quan trọng','Các em là Kỹ sư cứu hộ có chức danh, thẻ bài và nhiệm vụ riêng.'],['⚡','Thích thắng nhanh','10 phút đầu luôn có chiến thắng nhỏ: thứ gì đó sáng, kêu hoặc chạy.'],['🐛','Sợ sai, sợ bị chê','Lỗi là "Bác Bug", con sâu tinh nghịch. Bắt được Bác Bug thì được điểm.'],['✋','Muốn được chọn','Các em tự đặt tên robot, tự chọn nhiệm vụ và màu đội.'],['🃏','Thích sưu tầm','Thẻ bài, huy hiệu và bản đồ hành trình để thu thập đủ bộ.'],['📺','Muốn nhớ lâu','Cuối buổi bỏ lửng một bí ẩn cho buổi sau, như tập phim hay.']].map((a,i)=>`<div class="card" style="border-top:10px solid ${C[i%4]}"><span class="ico">${a[0]}</span><h3>${a[1]}</h3><p>${a[2]}</p></div>`).join('');
 $('xu').innerHTML=[['Hoàn thành nhiệm vụ buổi học',10],['Bắt được Bác Bug (tự tìm, tự sửa)',10],['Điểm Gan Dạ: dám thử cách mới',5],['Hỏi một câu hỏi hay',3],['Giúp bạn mà không làm hộ',5],['Làm thêm, sáng tạo vượt yêu cầu',10],['Cả đội dọn dẹp gọn gàng',5]].map(r=>`<tr><td>${r[0]}</td><td>+${r[1]}</td></tr>`).join('');
 $('ranks').innerHTML=['Học việc','Kỹ sư tập sự','Kỹ sư','Kỹ sư trưởng','Chỉ huy Nhí'].map((r,i)=>`<div style="height:${40+i*15}%;--c:${['#e4e0fa','#aebaff','#7fe0cf','#ff9dbb','#ffd25e'][i]}">${r}</div>`).join('');
 $('badge').innerHTML=[['🐛','Thợ Săn Bug','bắt nhiều lỗi'],['💡','Nhà Phát Minh','ý tưởng độc đáo'],['🤝','Đồng Đội Vàng','hay giúp bạn'],['🔥','Người Kiên Trì','thử lại nhiều lần'],['🔍','Nhà Thám Hiểm','hỏi khiến thầy phải nghĩ']].map(b=>`<div class="card" style="padding:12px 16px"><h3 style="font-size:17px">${b[0]} ${b[1]}</h3><p style="font-size:14px;margin:0">${b[2]}</p></div>`).join('');

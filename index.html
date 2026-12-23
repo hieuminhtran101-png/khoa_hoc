@@ -468,6 +468,25 @@ body{background:transparent}
 .fab.show::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;animation:fabRing 2.6s ease-out infinite}
 @keyframes fabRing{0%{box-shadow:0 0 0 0 rgba(165,148,255,.55)}70%,100%{box-shadow:0 0 0 18px rgba(165,148,255,0)}}
 }
+
+/* cách tổ chức lớp học: áp dụng chung cho mọi khóa */
+.org{padding:clamp(8px,2vw,24px) 0 clamp(40px,5vw,72px)}
+.org .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:clamp(24px,4vw,56px);align-items:center}
+.org h2{font-size:clamp(1.7rem,3.2vw,2.5rem)}
+.org .wrap>div>p{margin-top:14px;color:var(--mute);max-width:40ch}
+.org ul{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.org li{position:relative;padding:24px 22px 22px;border-radius:24px;border:1px solid rgba(255,255,255,.15);border-top:3px solid var(--c);background:linear-gradient(135deg,rgba(255,255,255,.10),rgba(255,255,255,.03));-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);box-shadow:0 24px 60px -30px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.18)}
+.org li b{display:block;font:800 clamp(2rem,3.6vw,2.6rem)/1 var(--disp);letter-spacing:-.02em;color:var(--c);font-variant-numeric:tabular-nums}
+.org li strong{display:block;margin-top:8px;font:700 1rem/1.3 var(--disp)}
+.org li span{display:block;margin-top:8px;font-size:.88rem;line-height:1.55;color:var(--mute)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.org li{background:rgba(22,24,66,.88)}}
+@media (max-width:900px){.org .wrap{grid-template-columns:1fr}}
+@media (max-width:640px){.org ul{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:no-preference){
+.org.pre:not(.in) :is(.wrap>div,li){opacity:0}
+.org.in .wrap>div{animation:fadeUp .8s cubic-bezier(.2,.8,.2,1) backwards}
+.org.in li{animation:chip .6s cubic-bezier(.3,1.5,.5,1) backwards;animation-delay:calc(.15s + var(--i)*110ms)}
+}
 </style>
 </head>
 <body>
@@ -495,6 +514,15 @@ body{background:transparent}
   </div>
 </div></header>
 
+<section class="org" id="to-chuc" aria-labelledby="to-chuc-h"><div class="wrap">
+  <div><h2 id="to-chuc-h">Lớp nhỏ, kèm sát từng bạn</h2><p>Cả sáu khóa học đều tổ chức lớp theo cùng một quy chuẩn.</p></div>
+  <ul>
+    <li style="--c:#FFC21A;--i:0"><b>5–7</b><strong>học viên mỗi lớp</strong><span>Lớp nhỏ để giảng viên theo sát bài làm và tiến độ của từng bạn.</span></li>
+    <li style="--c:#A594FF;--i:1"><b>1 + 1</b><strong>giảng viên chính và trợ giảng</strong><span>Giảng viên chính đứng lớp, trợ giảng hỗ trợ thực hành và gỡ lỗi ngay trong buổi.</span></li>
+    <li style="--c:#38D6EE;--i:2"><b>2 buổi</b><strong>mỗi tuần</strong><span>Nhịp học đều đặn, có thời gian làm bài tập giữa hai buổi.</span></li>
+  </ul>
+</div></section>
+
 <main id="chapters"></main>
 <aside class="dock rim" id="dock" aria-label="Chuyển nhanh tới khóa học"></aside>
 <a class="fab rim" href="mailto:aihoclaptrinh@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>Nhận tư vấn</a>
@@ -517,7 +545,7 @@ body{background:transparent}
 const C=[
 {k:'robotics',nav:'Robotics',tile:'Robotics cho trẻ em',name:'Biệt đội Kỹ sư Nhí: Cứu Hành tinh Bít-Bô',n:16,href:'khoa-hoc-robotics-bit-bo.html',
  hook:['Một đêm nọ, Bác Bug lẻn vào và làm cả hành tinh robot Bít-Bô “ngủ đông”. Các em là Kỹ sư cứu hộ, mỗi buổi học là một nhiệm vụ đánh thức thêm một vùng của hành tinh.','Không cần biết gì về robot. Các em chơi, đoán, lắp, sửa lỗi, rồi tự lập trình chiếc robot của đội mình để trình diễn ở Ngày hội Robot.'],
- facts:[['7 nấc','lập trình, từ khối màu đến code'],['60–90′','mỗi buổi, 1 buổi mỗi tuần'],['12–16','em mỗi lớp, 1 thầy và 1 trợ giảng']],
+ facts:[['7 nấc','lập trình, từ khối màu đến code'],['60–90′','mỗi buổi, 2 buổi mỗi tuần'],['5–7','em mỗi lớp, 1 thầy dạy chính và 1 trợ giảng']],
  tools:['Khối màu','Cảm biến siêu âm','Động cơ','Bo mạch','Điểm thưởng và cấp bậc'],who:'học sinh tiểu học lớp 1–5, chưa biết gì về robot.',
  lh:'Những nhiệm vụ của Biệt đội',lt:'',
  ls:[[1,'Hộp bí ẩn kêu “bíp bíp”','Trò chơi “Bạn là robot”: các em nhận ra robot chỉ làm đúng điều ta bảo.'],[3,'Bí ẩn bóng đèn không sáng','Các em làm thám tử, điều tra 3 mạch lỗi: dây hở, công tắc tắt, pin lắp ngược.'],[6,'Thổi hồn cho chiếc xe','Lắp động cơ, đặt tên cho xe và chụp ảnh “lễ khai sinh”.'],[7,'Grand Prix Bít-Bô','Đua vòng 1, cải tiến ở Phòng Sửa Xe, rồi đua vòng 2.'],[8,'Thầy-robot ngốc nghếch','Thầy làm đúng từng chữ: “phết bơ” là phết lên cả cái bàn. Các em viết thuật toán và săn Bug trên giấy.'],[16,'Ngày hội Giải cứu Bít-Bô','Mỗi đội trình diễn robot do chính mình thiết kế và lập trình.']]},
@@ -610,7 +638,7 @@ h.innerHTML=ht.split(' ').map((w,i)=>`<span class="w" aria-hidden="true"><span s
 document.querySelectorAll('.stats b').forEach((b,i)=>countUp(b,1200+i*180));
 
 /* Đánh dấu các khối sẽ hiện khi cuộn tới và đặt thứ tự trễ */
-document.querySelectorAll('.intro,.lh,.ls,.more').forEach(e=>e.classList.add('pre'));
+document.querySelectorAll('.intro,.lh,.ls,.more,.org').forEach(e=>e.classList.add('pre'));
 document.querySelectorAll('.intro .txt>*').forEach((e,i)=>e.style.setProperty('--i',i));
 document.querySelectorAll('.facts li,.tools li,.ls li').forEach(e=>e.style.setProperty('--i',[...e.parentNode.children].indexOf(e)));
 const cw=$('.contact .wrap');cw.classList.add('pre');
@@ -620,7 +648,7 @@ const rv=new IntersectionObserver(es=>es.forEach(e=>{
  const t=e.target;t.classList.add('in');rv.unobserve(t);
  if(t.matches('.intro'))t.querySelectorAll('.facts b,.cnt b').forEach((b,i)=>countUp(b,350+i*120));
 }),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
-document.querySelectorAll('.intro,.lh,.ls,.more').forEach(e=>rv.observe(e));rv.observe(cw);
+document.querySelectorAll('.intro,.lh,.ls,.more,.org').forEach(e=>rv.observe(e));rv.observe(cw);
 
 /* Hình minh họa chỉ chạy khi đang nằm trong màn hình, vào lại thì phát lại từ đầu */
 const go=new IntersectionObserver(es=>es.forEach(e=>{

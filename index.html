@@ -390,7 +390,8 @@ body{background:transparent}
 .hero{padding-top:clamp(104px,11vw,140px)}
 .chap{scroll-margin-top:92px;position:relative;overflow:clip}
 .chap .wrap{position:relative;z-index:1}
-@media (min-width:901px) and (max-width:1200px){.nav .wrap{gap:10px}.nav ul{gap:0}.nav li a{padding:8px 7px;font-size:.8rem;gap:6px}}
+@media (min-width:901px) and (max-width:1240px){.nav .wrap{gap:10px}.nav ul{gap:0}.nav li a{padding:8px 7px;font-size:.8rem;gap:6px}}
+@media (min-width:901px) and (max-width:1099px){.nav li a{padding:8px 6px}.nav li a::before{display:none}}
 @media (max-width:560px){.nav{top:8px;width:calc(100% - 16px)}.nav .wrap{height:52px;padding-inline:14px}}
 
 /* các thẻ công nghệ lơ lửng ở hero */
@@ -537,7 +538,7 @@ body{background:transparent}
 </head>
 <body>
 <div class="bgfx" aria-hidden="true"><div class="shade"></div><div class="mesh"><i></i><i></i><i></i></div><canvas id="bgc"></canvas><div class="spot"></div><div class="grain"></div></div>
-<nav class="nav" aria-label="Giảng viên và các khóa học"><div class="wrap"><a class="brand" href="#top">AI Học Lập Trình</a><ul id="nav"></ul></div></nav>
+<nav class="nav" aria-label="Các khóa học và đội ngũ giảng dạy"><div class="wrap"><a class="brand" href="#top">AI Học Lập Trình</a><ul id="nav"></ul></div></nav>
 
 <header class="hero" id="top"><div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div><div class="wrap">
   <div>
@@ -569,14 +570,14 @@ body{background:transparent}
   </ul>
 </div></section>
 
+<main id="chapters"></main>
+<aside class="dock rim" id="dock" aria-label="Chuyển nhanh tới khóa học"></aside>
+<a class="fab rim" href="mailto:aihoclaptrinh@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>Nhận tư vấn</a>
+
 <section class="team" id="giang-vien" aria-labelledby="giang-vien-h"><div class="wrap">
   <div class="team-h"><h2 id="giang-vien-h">Đội ngũ giảng viên</h2><p>Bốn giảng viên lập trình và robotics, cùng một cách dạy: học qua thực hành và dự án thực tế.</p></div>
   <div class="team-g" id="team"></div>
 </div></section>
-
-<main id="chapters"></main>
-<aside class="dock rim" id="dock" aria-label="Chuyển nhanh tới khóa học"></aside>
-<a class="fab rim" href="mailto:aihoclaptrinh@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>Nhận tư vấn</a>
 
 <section class="contact">
 <div class="cvid" aria-hidden="true"><canvas></canvas></div>
@@ -643,7 +644,7 @@ rl:()=>{let g='';for(let i=0;i<=6;i++)g+=`<line class="s3" opacity=".55" x1="${1
 };
 
 const $=s=>document.querySelector(s);
-$('#nav').innerHTML='<li><a style="--blk:#fff" href="#giang-vien">Giảng viên</a></li>'+C.map(c=>`<li><a class="k-${c.k}" href="#${c.k}">${c.nav}</a></li>`).join('');
+$('#nav').innerHTML=C.map(c=>`<li><a class="k-${c.k}" href="#${c.k}">${c.nav}</a></li>`).join('')+'<li><a style="--blk:#fff" href="#giang-vien">Đội ngũ giảng dạy</a></li>';
 $('#collage').innerHTML=C.map((c,i)=>`<a class="tile k-${c.k}" href="#${c.k}" style="--i:${i}"><div class="ta">${ART[c.k]()}</div><b>${c.tile}</b><span>${c.n} buổi</span></a>`).join('');
 $('#chapters').innerHTML=C.map(c=>`
 <section class="chap k-${c.k}" id="${c.k}"><div class="wrap">

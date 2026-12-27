@@ -390,6 +390,7 @@ body{background:transparent}
 .hero{padding-top:clamp(104px,11vw,140px)}
 .chap{scroll-margin-top:92px;position:relative;overflow:clip}
 .chap .wrap{position:relative;z-index:1}
+@media (min-width:901px) and (max-width:1200px){.nav .wrap{gap:10px}.nav ul{gap:0}.nav li a{padding:8px 7px;font-size:.8rem;gap:6px}}
 @media (max-width:560px){.nav{top:8px;width:calc(100% - 16px)}.nav .wrap{height:52px;padding-inline:14px}}
 
 /* các thẻ công nghệ lơ lửng ở hero */
@@ -487,11 +488,56 @@ body{background:transparent}
 .org.in .wrap>div{animation:fadeUp .8s cubic-bezier(.2,.8,.2,1) backwards}
 .org.in li{animation:chip .6s cubic-bezier(.3,1.5,.5,1) backwards;animation-delay:calc(.15s + var(--i)*110ms)}
 }
+
+/* đội ngũ giảng viên: thẻ lớn cho Lead Instructor, ba thẻ nhỏ thẳng hàng bên dưới */
+.team{padding:clamp(32px,4vw,56px) 0 clamp(48px,6vw,88px);scroll-margin-top:64px}
+.team-h{max-width:640px;margin-bottom:clamp(26px,3.4vw,42px)}
+.team-h p{margin-top:14px;color:var(--mute);font-size:1.04rem}
+.team-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.tc{position:relative;padding:24px;border-radius:26px;border:1px solid rgba(255,255,255,.15);background:radial-gradient(380px circle at var(--mx,-400px) var(--my,-400px),rgba(255,255,255,.13),transparent 60%),linear-gradient(135deg,rgba(255,255,255,.10),rgba(255,255,255,.03));-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);box-shadow:0 24px 60px -30px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.18);transition:border-color .25s,box-shadow .25s}
+.tc:hover{border-color:color-mix(in srgb,var(--c) 70%,#fff);box-shadow:0 24px 56px -28px var(--c),inset 0 1px 0 rgba(255,255,255,.25)}
+.tp{position:relative;overflow:hidden;display:grid;place-items:center;border-radius:20px;color:#14163B;background:radial-gradient(rgba(20,22,59,.16) 1.5px,transparent 2px) 0 0/16px 16px,var(--c);font:800 1.7rem/1 var(--disp);letter-spacing:-.02em}
+.tp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.tn{display:grid;grid-template-columns:76px minmax(0,1fr);gap:16px;align-items:center}
+.tn .tp{width:76px;height:76px}
+.tc h3{font:800 1.3rem/1.25 var(--disp);letter-spacing:-.01em}
+.tr{margin-top:4px;font-size:.88rem;line-height:1.45;color:var(--c);font-weight:600}
+.tt{font-size:.94rem;line-height:1.65;color:var(--mute)}
+.ts{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:16px 0;border-block:1px solid var(--line)}
+.ts b{display:block;font:800 1.45rem/1.1 var(--disp);letter-spacing:-.02em;color:var(--c);white-space:nowrap}
+.ts span{display:block;margin-top:5px;font-size:.8rem;line-height:1.4;color:var(--mute)}
+.tb h4{font:700 .95rem/1.3 var(--disp)}
+.tb p,.tb li{margin-top:7px;font-size:.9rem;line-height:1.55;color:var(--mute)}
+.tb li{position:relative;padding-left:16px}
+.tb li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:2px;background:var(--c)}
+.tc .tools{margin:0;align-content:flex-start;gap:6px}
+.tc .tools li{font-size:.78rem;padding:4px 11px}
+.tc:not(.lead){display:grid;gap:18px;align-content:start}
+@supports (grid-template-rows:subgrid){.tc:not(.lead){grid-row:span 7;grid-template-rows:subgrid}}
+.tc.lead{grid-column:1/-1;display:grid;grid-template-columns:minmax(220px,300px) minmax(0,1fr);gap:clamp(22px,3vw,40px);padding:clamp(20px,2.4vw,30px);--rimc:var(--c)}
+.lead>.tp{min-height:300px;font-size:clamp(4.4rem,8vw,6.4rem)}
+.lead h3{font-size:clamp(1.6rem,2.8vw,2.2rem);line-height:1.16;letter-spacing:-.02em}
+.lead .tr{font-size:1rem}
+.lead .tt{margin-top:12px;max-width:68ch;font-size:1rem}
+.lead .ts{margin:20px 0;grid-template-columns:auto auto;justify-content:start;column-gap:clamp(28px,5vw,64px)}
+.lead .ts b{font-size:clamp(1.8rem,3vw,2.4rem)}
+.lead .tcols{display:grid;grid-template-columns:1.25fr 1fr;gap:22px 32px;margin-bottom:20px}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.tc{background:rgba(22,24,66,.88)}}
+/* điện thoại: thẻ thu gọn, bấm "Xem hồ sơ" để mở phần còn lại */
+.tm{display:none;align-items:center;justify-content:center;width:100%;min-height:44px;padding:0 18px;border-radius:99px;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.08);color:#fff;font:600 .9rem var(--body);cursor:pointer}
+.lead .tm{margin-top:18px}
+@media (max-width:1000px){.team-g{grid-template-columns:minmax(0,1fr)}.tc:not(.lead){grid-row:auto;grid-template-rows:none}}
+@media (max-width:700px){.tc.lead,.lead .tcols{grid-template-columns:minmax(0,1fr)}.lead>.tp{min-height:0;aspect-ratio:16/10}.tc{padding:20px}
+ .tm{display:flex}.tc:not(.open) .tx{display:none}.lead .ts{margin-bottom:0}.lead .tcols{margin-top:20px}}
+@media (prefers-reduced-motion:no-preference){
+:is(.team-h,.tc).pre:not(.in){opacity:0}
+:is(.team-h,.tc).in{animation:fadeUp .8s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i,0)*100ms)}
+}
 </style>
 </head>
 <body>
 <div class="bgfx" aria-hidden="true"><div class="shade"></div><div class="mesh"><i></i><i></i><i></i></div><canvas id="bgc"></canvas><div class="spot"></div><div class="grain"></div></div>
-<nav class="nav" aria-label="Các khóa học"><div class="wrap"><a class="brand" href="#top">AI Học Lập Trình</a><ul id="nav"></ul></div></nav>
+<nav class="nav" aria-label="Giảng viên và các khóa học"><div class="wrap"><a class="brand" href="#top">AI Học Lập Trình</a><ul id="nav"></ul></div></nav>
 
 <header class="hero" id="top"><div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div><div class="wrap">
   <div>
@@ -521,6 +567,11 @@ body{background:transparent}
     <li style="--c:#A594FF;--i:1"><b>1 + 1</b><strong>giảng viên chính và trợ giảng</strong><span>Giảng viên chính đứng lớp, trợ giảng hỗ trợ thực hành và gỡ lỗi ngay trong buổi.</span></li>
     <li style="--c:#38D6EE;--i:2"><b>2 buổi</b><strong>mỗi tuần</strong><span>Nhịp học đều đặn, có thời gian làm bài tập giữa hai buổi.</span></li>
   </ul>
+</div></section>
+
+<section class="team" id="giang-vien" aria-labelledby="giang-vien-h"><div class="wrap">
+  <div class="team-h"><h2 id="giang-vien-h">Đội ngũ giảng viên</h2><p>Bốn giảng viên lập trình và robotics, cùng một cách dạy: học qua thực hành và dự án thực tế.</p></div>
+  <div class="team-g" id="team"></div>
 </div></section>
 
 <main id="chapters"></main>
@@ -568,7 +619,7 @@ const C=[
  lh:'Một vài buổi học nổi bật',lt:'',
  ls:[[2,'Mạng nơ-ron chuyên sâu','Tự code backpropagation bằng tay, không dùng autograd.'],[5,'Object Detection','YOLO và Faster R-CNN: tìm và khoanh vật thể trong ảnh.'],[7,'Vision Transformer và CLIP','Đưa Transformer vào thị giác, nối ảnh với ngôn ngữ.'],[9,'GPT từ đầu','Tự code một mô hình decoder, hiểu GPT từ gốc.'],[11,'VAE và Diffusion Models','Nền tảng của các mô hình sinh ảnh hiện đại.'],[14,'Policy Gradient, PPO và RLHF','Cách dạy mô hình làm theo ý người dùng.']]},
 {k:'cv',nav:'Thị giác máy tính',tile:'Thị giác máy tính',name:'Thị giác máy tính ứng dụng: từ pipeline đến Edge',n:15,href:'khoa-CV.html',
- hook:['Biết train YOLO chưa khiến bạn thành CV Engineer. Cái khó là chọn đúng giải pháp cho bài toán, thiết kế hệ thống chạy 24/7 và triển khai trên Edge với độ trễ dưới 30ms.','Khóa dạy tư duy của Solutions Architect qua 8 giải pháp bạn có thể đưa vào portfolio, do Trường Tấn Nghĩa dẫn dắt.'],
+ hook:['Biết train YOLO chưa khiến bạn thành CV Engineer. Cái khó là chọn đúng giải pháp cho bài toán, thiết kế hệ thống chạy 24/7 và triển khai trên Edge với độ trễ dưới 30ms.','Khóa dạy tư duy của Solutions Architect qua 8 giải pháp bạn có thể đưa vào portfolio, do Trương Tấn Nghĩa dẫn dắt.'],
  facts:[['8','giải pháp cho portfolio'],['30+','case study ngành thực tế'],['25+','mô hình SOTA 2024–2026']],
  tools:['OpenCV','YOLO11','RT-DETR','DeepStream'],who:'người muốn trở thành CV Engineer hoặc Solutions Architect. Khoảng 45 giờ học.',
  lh:'Một vài buổi học nổi bật',lt:'',
@@ -592,7 +643,7 @@ rl:()=>{let g='';for(let i=0;i<=6;i++)g+=`<line class="s3" opacity=".55" x1="${1
 };
 
 const $=s=>document.querySelector(s);
-$('#nav').innerHTML=C.map(c=>`<li><a class="k-${c.k}" href="#${c.k}">${c.nav}</a></li>`).join('');
+$('#nav').innerHTML='<li><a style="--blk:#fff" href="#giang-vien">Giảng viên</a></li>'+C.map(c=>`<li><a class="k-${c.k}" href="#${c.k}">${c.nav}</a></li>`).join('');
 $('#collage').innerHTML=C.map((c,i)=>`<a class="tile k-${c.k}" href="#${c.k}" style="--i:${i}"><div class="ta">${ART[c.k]()}</div><b>${c.tile}</b><span>${c.n} buổi</span></a>`).join('');
 $('#chapters').innerHTML=C.map(c=>`
 <section class="chap k-${c.k}" id="${c.k}"><div class="wrap">
@@ -609,9 +660,58 @@ $('#chapters').innerHTML=C.map(c=>`
  <div class="more"><a class="cta" href="${c.href}">Xem chi tiết khóa học</a><p>Đủ ${c.n} buổi, kèm giáo trình, bài tập và demo.</p></div>
 </div></section>`).join('');
 
+/* Giảng viên. Muốn dùng ảnh thật: chép ảnh vào thư mục web rồi điền tên tệp vào `anh`,
+   ví dụ anh:'giang-vien/tan-nghia.jpg'. Để trống thì hiện chữ viết tắt. */
+const T=[
+{ten:'Trương Tấn Nghĩa',tat:'TN',anh:'',mau:'#FFC21A',lead:true,vai:'Lead Instructor, Lập trình và Robotics, ADA Group',
+ day:'Định hướng và phát triển chương trình đào tạo Lập trình, Robotics và STEM. Trực tiếp giảng dạy, hướng dẫn học viên thực hành và phát triển dự án công nghệ, chú trọng tư duy logic, sáng tạo và giải quyết vấn đề.',
+ so:[['130+','dự án AI, Machine Learning và Computer Vision'],['14k+','người theo dõi kênh TikTok AIhoclaptrinh']],
+ duan:['Giải pháp nhận diện hình ảnh, phân tích dữ liệu và tự động hóa bằng trí tuệ nhân tạo','Robot thông minh tích hợp vi điều khiển, cảm biến và hệ thống điều khiển tương tác'],
+ khoa:'Scratch và Robotics từ cơ bản đến nâng cao; Robotics & Programming Competition.',
+ kn:['Scratch','Python','Arduino','ESP32','Robotics','Hệ thống cảm biến','Ứng dụng AI']},
+{ten:'Tạ Thùy Linh',tat:'TL',anh:'',mau:'#FF7AB8',vai:'Giảng viên Lập trình và Robotics',
+ day:'Kết hợp lý thuyết với thực hành, phát triển tư duy sáng tạo và khả năng tự học qua bài tập và dự án thực tế.',
+ so:[['3.8/4.0','GPA'],['Hạng 1','học bổng loại Giỏi, học kỳ II 2024–2025']],
+ hoc:'Công nghệ thông tin ứng dụng, Trường Quốc tế, Đại học Quốc gia Hà Nội. Tiếng Anh Aptis ESOL B2 (2024).',
+ duan:['Phát hiện vi phạm giao thông bằng AI','Phân tích cảm xúc khách hàng từ bình luận','Phát hiện tài xế buồn ngủ, mất tập trung theo thời gian thực','Nhận diện thực phẩm và ước tính calo từ ảnh'],
+ khoa:'Python cơ bản, tư duy logic và lập trình, nhập môn AI, ứng dụng Machine Learning và Computer Vision.',
+ kn:['Python','SQL','Machine Learning','Deep Learning','Computer Vision','Phân tích dữ liệu','Streamlit']},
+{ten:'Hoàng Quỳnh Như',tat:'QN',anh:'',mau:'#38D6EE',vai:'Giảng viên Lập trình và Robotics',
+ day:'Dạy lập trình, tư duy thuật toán và ứng dụng AI/Robotics cho học sinh thông qua thực hành và các dự án thực tế.',
+ so:[['3.69/4.0','GPA'],['3+ năm','kinh nghiệm giảng dạy']],
+ hoc:'Công nghệ thông tin ứng dụng, Đại học Quốc gia Hà Nội. Tiếng Anh Aptis ESOL B2 (2025).',
+ duan:['Phát hiện vi phạm giao thông bằng AI','Phân tích cảm xúc khách hàng từ bình luận tiếng Việt','Dịch ngôn ngữ ký hiệu bằng Deep Learning','Phát hiện sạt lở đất'],
+ khoa:'Python cơ bản và nâng cao, tư duy thuật toán và lập trình, ứng dụng AI và Computer Vision.',
+ kn:['Python','C/C++','Machine Learning','Deep Learning','Computer Vision','PostgreSQL','MySQL','MongoDB','SQLite']},
+{ten:'Trần Minh Hiếu',tat:'MH',anh:'',mau:'#34D6A8',vai:'Giảng viên Lập trình và Robotics, ADA Group',
+ day:'Dạy lập trình và robotics cho trẻ em qua thực hành, phát triển tư duy logic, sáng tạo và giải quyết vấn đề.',
+ so:[['3.43/4.0','GPA'],['7–12 tuổi','lứa tuổi định hướng giảng dạy']],
+ hoc:'Tốt nghiệp Đại học Đại Nam.',
+ duan:['AI nhận diện trạng thái tài xế, kết hợp phần cứng cảnh báo','Robot mini tương tác dùng màn hình OLED và cảm biến','Các dự án ứng dụng AI, Machine Learning và Computer Vision'],
+ khoa:'Scratch và Robotics từ cơ bản đến nâng cao; Robotics & Programming Competition.',
+ kn:['Scratch','Python','Arduino','ESP32','Robotics','Hệ thống cảm biến','Ứng dụng AI']}
+];
+$('#team').innerHTML=T.map((t,i)=>{
+ const anh=`<div class="tp"${t.anh?'':' aria-hidden="true"'}>${t.tat}${t.anh?`<img src="${t.anh}" alt="${t.ten}" loading="lazy" onerror="this.remove()">`:''}</div>`,
+  ten=`<h3>${t.ten}</h3><p class="tr">${t.vai}</p>`,day=`<p class="tt">${t.day}</p>`,
+  so=`<ul class="ts">${t.so.map(s=>`<li><b>${s[0]}</b><span>${s[1]}</span></li>`).join('')}</ul>`,
+  duan=`<div class="tb tx"><h4>Dự án tiêu biểu</h4><ul>${t.duan.map(d=>`<li>${d}</li>`).join('')}</ul></div>`,
+  khoa=`<div class="tb tx"><h4>Khóa học phụ trách</h4><p>${t.khoa}</p></div>`,
+  kn=`<ul class="tools tx" aria-label="Chuyên môn">${t.kn.map(k=>`<li>${k}</li>`).join('')}</ul>`,
+  nut=`<button class="tm" type="button" aria-expanded="false" aria-label="Xem hồ sơ ${t.ten}">Xem hồ sơ</button>`;
+ return t.lead?`<article class="tc lead rim" style="--c:${t.mau};--i:${i}">${anh}<div>${ten}${day}${so}<div class="tcols tx">${duan}${khoa}</div>${kn}${nut}</div></article>`
+ :`<article class="tc" style="--c:${t.mau};--i:${i}"><div class="tn">${anh}<div>${ten}</div></div>${day}${so}<div class="tb tx"><h4>Học vấn</h4><p>${t.hoc}</p></div>${duan}${khoa}${kn}${nut}</article>`;
+}).join('');
+$('#team').addEventListener('click',e=>{
+ const b=e.target.closest('.tm');if(!b)return;
+ const c=b.closest('.tc'),mo=c.classList.toggle('open'),chu=mo?'Thu gọn hồ sơ':'Xem hồ sơ';
+ b.setAttribute('aria-expanded',mo);b.textContent=mo?'Thu gọn':'Xem hồ sơ';b.setAttribute('aria-label',chu+' '+c.querySelector('h3').textContent);
+ if(!mo)c.scrollIntoView({block:'nearest'});
+});
+
 const links=[...document.querySelectorAll('#nav a')];
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
-document.querySelectorAll('.chap').forEach(s=>io.observe(s));
+document.querySelectorAll('.chap,.team').forEach(s=>io.observe(s));
 
 /* ================= ĐIỀU PHỐI HOẠT ẢNH ================= */
 (()=>{
@@ -638,7 +738,7 @@ h.innerHTML=ht.split(' ').map((w,i)=>`<span class="w" aria-hidden="true"><span s
 document.querySelectorAll('.stats b').forEach((b,i)=>countUp(b,1200+i*180));
 
 /* Đánh dấu các khối sẽ hiện khi cuộn tới và đặt thứ tự trễ */
-document.querySelectorAll('.intro,.lh,.ls,.more,.org').forEach(e=>e.classList.add('pre'));
+document.querySelectorAll('.intro,.lh,.ls,.more,.org,.team-h,.tc').forEach(e=>e.classList.add('pre'));
 document.querySelectorAll('.intro .txt>*').forEach((e,i)=>e.style.setProperty('--i',i));
 document.querySelectorAll('.facts li,.tools li,.ls li').forEach(e=>e.style.setProperty('--i',[...e.parentNode.children].indexOf(e)));
 const cw=$('.contact .wrap');cw.classList.add('pre');
@@ -648,7 +748,7 @@ const rv=new IntersectionObserver(es=>es.forEach(e=>{
  const t=e.target;t.classList.add('in');rv.unobserve(t);
  if(t.matches('.intro'))t.querySelectorAll('.facts b,.cnt b').forEach((b,i)=>countUp(b,350+i*120));
 }),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
-document.querySelectorAll('.intro,.lh,.ls,.more,.org').forEach(e=>rv.observe(e));rv.observe(cw);
+document.querySelectorAll('.intro,.lh,.ls,.more,.org,.team-h,.tc').forEach(e=>rv.observe(e));rv.observe(cw);
 
 /* Hình minh họa chỉ chạy khi đang nằm trong màn hình, vào lại thì phát lại từ đầu */
 const go=new IntersectionObserver(es=>es.forEach(e=>{
@@ -689,7 +789,7 @@ const COL={robotics:'#FFC21A','du-lieu':'#2FBF9B',ml:'#6C4CF5',dl:'#F0489B',cv:'
 const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
 let tgt=hex(DEF),cur=hex(DEF);
 const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const c=COL[e.target.id]||DEF;document.documentElement.style.setProperty('--glow',c);tgt=hex(c)}),{rootMargin:'-45% 0px -50% 0px'});
-document.querySelectorAll('.hero,.chap,.contact').forEach(s=>cio.observe(s));
+document.querySelectorAll('.hero,.team,.chap,.contact').forEach(s=>cio.observe(s));
 
 /* mạng hạt: các nút nối nhau, né/nối với con trỏ, trôi lệch khi cuộn */
 const cv=$('#bgc'),ctx=cv.getContext('2d');
@@ -728,7 +828,7 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches){
   mx=e.clientX;my=e.clientY;ex=e;
   if(!raf)raf=requestAnimationFrame(()=>{raf=0;
    fx.style.setProperty('--cx',ex.clientX+'px');fx.style.setProperty('--cy',ex.clientY+'px');
-   const c=ex.target.closest&&ex.target.closest('.txt,.more,.ls li');
+   const c=ex.target.closest&&ex.target.closest('.txt,.more,.ls li,.tc');
    if(c){const r=c.getBoundingClientRect();c.style.setProperty('--mx',(ex.clientX-r.left)+'px');c.style.setProperty('--my',(ex.clientY-r.top)+'px')}
   });
  },{passive:true});
